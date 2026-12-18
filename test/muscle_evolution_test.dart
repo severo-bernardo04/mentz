@@ -27,8 +27,32 @@ void main() {
     primaryMuscle: 'Tríceps',
   );
 
-  Exercise? lookup(String id) =>
-      {'supino': bench, 'corda': pushdown}[id];
+  // Antebraço na polia: aceita os dois modos, bilateral é o habitual
+  final wrist = Exercise(
+    id: 'punho',
+    name: 'Flexão de punho',
+    muscle: 'Antebraço',
+    primaryMuscle: 'Flexores do antebraço',
+    lateralities: [Laterality.bilateral, Laterality.unilateral],
+  );
+
+  // Remada: pode ser feita em dois equipamentos, o primeiro é o habitual
+  const tBar = EquipmentVariant(id: 't-bar', name: 'Cavalinho');
+  const machine = EquipmentVariant(id: 'machine', name: 'Serrote');
+  final row = Exercise(
+    id: 'remada',
+    name: 'Remada',
+    muscle: 'Costas',
+    primaryMuscle: 'Grande dorsal',
+    equipmentVariants: const [tBar, machine],
+  );
+
+  Exercise? lookup(String id) => {
+    'supino': bench,
+    'corda': pushdown,
+    'punho': wrist,
+    'remada': row,
+  }[id];
 
   ExecutedSet set(
     double load,
@@ -36,6 +60,7 @@ void main() {
     SetType type = SetType.working,
     bool bodyWeight = false,
     List<DropStage> drop = const [],
+    Laterality? mode,
   }) => ExecutedSet(
         setNumber: 1,
         type: type,
@@ -44,6 +69,7 @@ void main() {
         bodyWeight: bodyWeight,
         isDropSet: drop.isNotEmpty,
         dropStages: drop,
+        laterality: mode,
       );
 
   ExecutedExercise done(Exercise e, List<ExecutedSet> sets) =>
@@ -195,6 +221,115 @@ void main() {
     test('com menos de dois treinos, não há dados suficientes', () {
       expect(evolve([]).hasData, isFalse);
       expect(evolve([session(2, [done(bench, [set(60, 10)])])]).hasData, isFalse);
+    });
+  });
+
+  group('Unilateral e bilateral', () {
+    const uni = Laterality.unilateral;
+    const bi = Laterality.bilateral;
+
+    List<double> forearm(List<CompletedWorkout> sessions) => [
+      for (final point in evolve(sessions).byGroup['Antebraço']!) point.percent,
+    ];
+
+    test('trocar para unilateral não aparece como queda', () {
+      final percents = forearm([
+        session(2, [done(wrist, [set(80, 17)])]),
+        session(9, [done(wrist, [set(35, 12, mode: uni)])]),
+      ]);
+
+      expect(percents, [0, closeTo(0, 0.001)]);
+    });
+
+    test('o modo que estreia continua da evolução atual do exercício', () {
+      final percents = forearm([
+        session(2, [done(wrist, [set(60, 10)])]), // bilateral: 80
+        session(5, [done(wrist, [set(66, 10)])]), // 88 → +10%
+        session(9, [done(wrist, [set(30, 10, mode: uni)])]), // estreia: +10%
+        session(12, [done(wrist, [set(36, 10, mode: uni)])]), // 1,10 × 1,20
+      ]);
+
+      expect(percents[2], closeTo(10, 0.001));
+      expect(percents[3], closeTo(32, 0.001));
+    });
+
+    test('ao alternar, cada modo é comparado só com ele mesmo', () {
+      final percents = forearm([
+        session(2, [done(wrist, [set(60, 10)])]),
+        session(5, [done(wrist, [set(30, 10, mode: uni)])]),
+        session(9, [done(wrist, [set(66, 10)])]), // bilateral +10%
+        session(12, [done(wrist, [set(27, 10, mode: uni)])]), // unilateral −10%
+      ]);
+
+      expect(percents[2], closeTo(10, 0.001));
+      expect(percents[3], closeTo(-10, 0.001));
+    });
+
+    test('série sem modo informado vale como o modo habitual', () {
+      final percents = forearm([
+        session(2, [done(wrist, [set(60, 10)])]),
+        session(9, [done(wrist, [set(66, 10, mode: bi)])]),
+      ]);
+
+      // Mesmo ponto de partida: a evolução aparece normalmente
+      expect(percents.last, closeTo(10, 0.001));
+    });
+
+    test('o exercício conta uma vez só no grupamento', () {
+      final evolution = evolve([
+        session(2, [
+          done(bench, [set(60, 10)]),
+          done(pushdown, [set(30, 10)]),
+        ]),
+        session(5, [done(pushdown, [set(15, 10, mode: uni)])]),
+        session(9, [done(pushdown, [set(18, 10, mode: uni)])]), // +20%
+      ]);
+
+      // Tríceps: supino 0% com peso 2 e corda +20% com peso 3 = 60 / 5
+      expect(evolution.byGroup['Tríceps']!.last.percent, closeTo(12, 0.001));
+    });
+
+    test('o modo da série é lido e gravado no Firestore', () {
+      final map = set(35, 12, mode: uni).toMap();
+
+      expect(map['laterality'], 'unilateral');
+      expect(ExecutedSet.fromMap(map).laterality, uni);
+      expect(ExecutedSet.fromMap(map).copyWith(reps: 10).laterality, uni);
+      // Sessões antigas não têm o campo, e valores desconhecidos são ignorados
+      expect(set(35, 12).toMap().containsKey('laterality'), isFalse);
+      expect(
+        ExecutedSet.fromMap({...map, 'laterality': 'x'}).laterality,
+        isNull,
+      );
+    });
+  });
+
+  group('Equipamento', () {
+    List<double> back(List<CompletedWorkout> sessions) => [
+      for (final point in evolve(sessions).byGroup['Costas']!) point.percent,
+    ];
+    ExecutedExercise on(EquipmentVariant? equipment, double load) =>
+        done(row, [set(load, 10)]).copyWith(equipment: equipment);
+
+    test('trocar de equipamento não aparece como salto', () {
+      final percents = back([
+        session(2, [on(null, 40)]), // sem marca: equipamento habitual
+        session(5, [on(tBar, 48)]), // +20%
+        session(9, [on(machine, 100)]), // estreia: continua em +20%
+        session(12, [on(machine, 110)]), // 1,20 × 1,10
+      ]);
+
+      expect(percents[1], closeTo(20, 0.001));
+      expect(percents[2], closeTo(20, 0.001));
+      expect(percents[3], closeTo(32, 0.001));
+    });
+
+    test('o equipamento é lido e gravado no Firestore', () {
+      final map = on(machine, 100).toMap();
+
+      expect(map['equipment'], {'id': 'machine', 'name': 'Serrote'});
+      expect(ExecutedExercise.fromMap(map).equipment?.id, 'machine');
+      expect(on(null, 40).toMap().containsKey('equipment'), isFalse);
     });
   });
 

@@ -39,6 +39,11 @@ class MuscleEvolution {
 ///   definido como estimar a carga delas;
 /// - a evolução de um exercício é a variação da melhor 1RM do treino em
 ///   relação à do primeiro treino em que ele apareceu;
+/// - cada modo (unilateral/bilateral) e cada equipamento têm pontos de partida
+///   separados, porque as cargas não são comparáveis. Uma combinação que estreia
+///   depois de outra parte da evolução atual do exercício, e não de 0%, para a
+///   troca não parecer queda nem salto. O exercício continua contando uma vez
+///   só, com o valor da última combinação feita;
 /// - a evolução de um grupamento é a média das evoluções dos exercícios que
 ///   o trabalham, cada uma multiplicada (ponderada) pela pontuação do
 ///   músculo no exercício (3, 2 ou 1);
@@ -54,14 +59,22 @@ abstract final class MuscleEvolutionService {
 
   /// Melhor 1RM do exercício no treino, entre as séries de Trabalho com
   /// carga. É null se nenhuma série entra no cálculo.
-  static double? bestOneRepMax(ExecutedExercise exercise) {
-    double? best;
+  static double? bestOneRepMax(ExecutedExercise exercise) =>
+      _bestSet(exercise)?.oneRepMax;
+
+  /// Melhor série de Trabalho com carga: a 1RM e o modo em que foi feita.
+  static ({double oneRepMax, Laterality? laterality})? _bestSet(
+    ExecutedExercise exercise,
+  ) {
+    ({double oneRepMax, Laterality? laterality})? best;
     for (final set in exercise.sets) {
       if (set.type != SetType.working || set.bodyWeight) continue;
 
       // loadKg e reps são os da primeira etapa, mesmo em drop set
       final value = oneRepMax(set.loadKg, set.reps);
-      if (value > 0 && (best == null || value > best)) best = value;
+      if (value > 0 && (best == null || value > best.oneRepMax)) {
+        best = (oneRepMax: value, laterality: set.laterality);
+      }
     }
     return best;
   }
@@ -76,8 +89,9 @@ abstract final class MuscleEvolutionService {
     final ordered = sessions.where((s) => s.chartId == chartId).toList()
       ..sort((a, b) => a.date.compareTo(b.date));
 
-    // Por exercício: 1RM de partida, evolução mais recente e pesos por grupo
-    final baseline = <String, double>{};
+    // 1RM de partida de cada exercício em cada modo e equipamento
+    final baseline = <(String, Laterality?, String?), double>{};
+    // Por exercício: evolução mais recente e pesos por grupo
     final current = <String, double>{};
     final weights = <String, Map<String, int>>{};
 
@@ -86,12 +100,22 @@ abstract final class MuscleEvolutionService {
 
     for (final session in ordered) {
       for (final exercise in session.executedExercises) {
-        final best = bestOneRepMax(exercise);
+        final best = _bestSet(exercise);
         if (best == null) continue;
 
         final key = exercise.exerciseId ?? exercise.name;
-        final start = baseline.putIfAbsent(key, () => best);
-        current[key] = (best / start - 1) * 100;
+        // Sem modo ou equipamento informado, valem os habituais do catálogo
+        final id = exercise.exerciseId;
+        final catalog = id == null ? null : findExercise(id);
+        final mode = best.laterality ?? catalog?.usualLaterality;
+        final equipment = exercise.equipment ?? catalog?.usualEquipment;
+        // Na estreia da combinação, a partida é ajustada para que ela comece na
+        // evolução atual do exercício (0% se for a primeira vez de todas)
+        final start = baseline.putIfAbsent(
+          (key, mode, equipment?.id),
+          () => best.oneRepMax / (1 + (current[key] ?? 0) / 100),
+        );
+        current[key] = (best.oneRepMax / start - 1) * 100;
         weights.putIfAbsent(key, () => _groupWeights(exercise, findExercise));
       }
       if (current.isEmpty) continue;
