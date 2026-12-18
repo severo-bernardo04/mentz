@@ -5,6 +5,7 @@ import '../../../models/profile_models.dart';
 import '../../../services/settings_service.dart';
 import '../../../widgets/muscle_body_map.dart';
 import 'muscle_anatomy_painter.dart';
+import 'muscle_emphasis_outline.dart';
 import 'muscle_legend_bar.dart';
 
 /// Componente que apresenta a demonstração anatômica do corpo humano com o destaque
@@ -24,6 +25,10 @@ class MuscleAnatomyView extends StatefulWidget {
 }
 
 class _MuscleAnatomyViewState extends State<MuscleAnatomyView> {
+  static const _anatomyProvider = DefaultAnatomyProvider(
+    style: AnatomyStyle.minimal,
+  );
+
   late AnatomyViewType _viewType;
 
   @override
@@ -70,6 +75,15 @@ class _MuscleAnatomyViewState extends State<MuscleAnatomyView> {
         entry.key: MuscleRole.values.byName(entry.value.name).color,
     };
 
+    // Parte do músculo com ênfase (ex: peitoral superior), se houver
+    final emphasis = MuscleMapperGroups.emphasisOf(widget.exercise);
+    final gender = SettingsService().femaleBody
+        ? AnatomyGender.female
+        : AnatomyGender.male;
+    final view = _viewType == AnatomyViewType.anterior
+        ? AnatomyView.front
+        : AnatomyView.back;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,30 +122,42 @@ class _MuscleAnatomyViewState extends State<MuscleAnatomyView> {
             ),
             // Boneco do pacote muscle_mapper (desenhos SVG do próprio
             // pacote), masculino ou feminino conforme o sexo do perfil
-            child: MuscleMapper(
-              key: Key('exercise_anatomy_${_viewType.name}'),
-              gender: SettingsService().femaleBody
-                  ? AnatomyGender.female
-                  : AnatomyGender.male,
-              view: _viewType == AnatomyViewType.anterior
-                  ? AnatomyView.front
-                  : AnatomyView.back,
-              assetProvider: const DefaultAnatomyProvider(
-                style: AnatomyStyle.minimal,
-              ),
-              activeMuscles: colors.keys.toSet(),
-              muscleColors: colors,
-              baseColor: cs.onSurfaceVariant,
-              // Sem animação infinita enquanto o desenho carrega
-              loadingWidget: const SizedBox.shrink(),
-              onError: (_) {},
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                MuscleMapper(
+                  key: Key('exercise_anatomy_${_viewType.name}'),
+                  gender: gender,
+                  view: view,
+                  assetProvider: _anatomyProvider,
+                  activeMuscles: colors.keys.toSet(),
+                  muscleColors: colors,
+                  baseColor: cs.onSurfaceVariant,
+                  // Sem animação infinita enquanto o desenho carrega
+                  loadingWidget: const SizedBox.shrink(),
+                  onError: (_) {},
+                ),
+                // Contorno da ênfase, desenhado por cima do boneco
+                if (emphasis.isNotEmpty)
+                  MuscleEmphasisOutline(
+                    key: ValueKey((gender, view, emphasis.join())),
+                    muscles: emphasis,
+                    gender: gender,
+                    view: view,
+                    provider: _anatomyProvider,
+                    color: cs.onSurface,
+                  ),
+              ],
             ),
           ),
         ),
         const SizedBox(height: 14),
 
         // Legenda obrigatória de três cores
-        const MuscleLegendBar(),
+        // As regiões com ênfase só existem na vista da frente
+        MuscleLegendBar(
+          showEmphasis: emphasis.isNotEmpty && view == AnatomyView.front,
+        ),
         const SizedBox(height: 14),
 
         // Resumo dos músculos cadastrados para este exercício

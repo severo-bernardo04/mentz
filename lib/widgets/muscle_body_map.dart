@@ -66,6 +66,21 @@ abstract final class MuscleMapperGroups {
     return musclesOf(MuscleAnalysisService.groupOf(name));
   }
 
+  /// Região do boneco destacada quando o nome do músculo indica uma ênfase (ex:
+  /// "Peitoral maior (ênfase superior)"). O músculo inteiro continua pintado;
+  /// a ênfase só recebe um contorno. O desenho junta as porções média e
+  /// inferior do peitoral em uma região.
+  static const _byEmphasis = <String, Set<Muscle>>{
+    'peitoral maior (ênfase superior)': {Muscle.upperPectoralis},
+    'peitoral maior (ênfase inferior)': {Muscle.midLowerPectoralis},
+  };
+
+  /// Regiões com ênfase no exercício [exercise], em qualquer papel.
+  static Set<Muscle> emphasisOf(Exercise exercise) => {
+        for (final c in MuscleAnalysisService.contributionsOf(exercise))
+          ...?_byEmphasis[c.muscle.toLowerCase()],
+      };
+
   /// Papel mais forte de cada região do boneco no exercício [exercise]
   /// (principal > alta ativação > secundário), a partir dos músculos
   /// cadastrados no catálogo.

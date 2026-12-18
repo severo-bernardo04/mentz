@@ -5,8 +5,12 @@ import 'muscle_anatomy_painter.dart';
 /// - Vermelho: músculo principal
 /// - Laranja: músculo de alta ativação
 /// - Amarelo: músculo secundário
+///
+/// Com [showEmphasis], explica também o contorno da parte mais trabalhada.
 class MuscleLegendBar extends StatelessWidget {
-  const MuscleLegendBar({super.key});
+  final bool showEmphasis;
+
+  const MuscleLegendBar({super.key, this.showEmphasis = false});
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +41,12 @@ class MuscleLegendBar extends StatelessWidget {
             color: MuscleRole.secondary.color,
             label: 'Músculo Secundário',
           ),
+          if (showEmphasis)
+            _LegendItem(
+              color: cs.onSurface,
+              label: 'Ênfase (contorno)',
+              outlined: true,
+            ),
         ],
       ),
     );
@@ -47,7 +57,14 @@ class _LegendItem extends StatelessWidget {
   final Color color;
   final String label;
 
-  const _LegendItem({required this.color, required this.label});
+  /// Mostra só o contorno do círculo, sem preenchimento.
+  final bool outlined;
+
+  const _LegendItem({
+    required this.color,
+    required this.label,
+    this.outlined = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -58,14 +75,16 @@ class _LegendItem extends StatelessWidget {
           width: 12,
           height: 12,
           decoration: BoxDecoration(
-            color: color,
+            color: outlined ? null : color,
             shape: BoxShape.circle,
+            border: outlined ? Border.all(color: color, width: 2) : null,
             boxShadow: [
-              BoxShadow(
-                color: color.withAlpha(100),
-                blurRadius: 4,
-                spreadRadius: 1,
-              ),
+              if (!outlined)
+                BoxShadow(
+                  color: color.withAlpha(100),
+                  blurRadius: 4,
+                  spreadRadius: 1,
+                ),
             ],
           ),
         ),

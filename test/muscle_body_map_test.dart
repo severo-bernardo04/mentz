@@ -1,6 +1,7 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentz/features/exercises/widgets/muscle_emphasis_outline.dart';
 import 'package:mentz/widgets/muscle_body_map.dart';
 import 'package:mentz/features/workout_session/widgets/muscle_score_list.dart';
 import 'package:mentz/models/profile_models.dart';
@@ -89,6 +90,70 @@ void main() {
       expect(roles[Muscle.anteriorDeltoid], MuscleRole.highActivation);
       expect(roles.containsKey(Muscle.posteriorDeltoid), isFalse);
       expect(roles[Muscle.upperAbdominals], MuscleRole.secondary);
+    });
+
+    test('a ênfase destaca uma parte sem tirar o resto do peitoral', () {
+      final incline = Exercise(
+        name: 'Supino inclinado',
+        primaryMuscle: 'Peitoral maior (ênfase superior)',
+      );
+      final dips = Exercise(
+        name: 'Paralelas',
+        primaryMuscle: 'Tríceps',
+        highActivationMuscles: ['Peitoral maior (ênfase inferior)'],
+      );
+
+      final roles = MuscleMapperGroups.rolesOf(incline);
+      expect(roles[Muscle.upperPectoralis], MuscleRole.primary);
+      expect(roles[Muscle.midLowerPectoralis], MuscleRole.primary);
+      expect(MuscleMapperGroups.emphasisOf(incline), {Muscle.upperPectoralis});
+      expect(MuscleMapperGroups.emphasisOf(dips), {Muscle.midLowerPectoralis});
+      expect(
+        MuscleMapperGroups.emphasisOf(
+          Exercise(name: 'Supino reto', primaryMuscle: 'Peitoral maior'),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('o contorno traz só a região com ênfase, sem preenchimento', () {
+      const svg =
+          '<svg viewBox="0 0 10 20"><g id="upper-pectoralis">'
+          '<path d="M0,0L1,1Z" fill="currentColor"/></g>'
+          '<g id="neck"><path d="M2,2L3,3Z"/></g></svg>';
+
+      final outline = MuscleEmphasisOutline.outlineSvg(svg, {
+        Muscle.upperPectoralis,
+      })!;
+
+      expect(outline, contains('viewBox="0 0 10 20"'));
+      expect(outline, contains('fill="none"'));
+      expect(outline, isNot(contains('neck')));
+      // Vista sem a região (ex: costas): nada a desenhar
+      expect(
+        MuscleEmphasisOutline.outlineSvg(svg, {Muscle.midLowerPectoralis}),
+        isNull,
+      );
+    });
+
+    testWidgets('os desenhos do pacote têm as regiões do peitoral', (
+      tester,
+    ) async {
+      // Protege contra mudanças no desenho ao atualizar o muscle_mapper
+      const provider = DefaultAnatomyProvider(style: AnatomyStyle.minimal);
+      for (final gender in AnatomyGender.values) {
+        final svg = await tester.runAsync(
+          () => provider.getAnatomySvgRawString(gender, AnatomyView.front),
+        );
+        for (final muscle in [
+          Muscle.upperPectoralis,
+          Muscle.midLowerPectoralis,
+        ]) {
+          final outline = MuscleEmphasisOutline.outlineSvg(svg!, {muscle})!;
+          // Lado esquerdo e direito
+          expect('<path'.allMatches(outline), hasLength(2));
+        }
+      }
     });
 
     test('grupamento fora da lista conhecida não pinta nada', () {
