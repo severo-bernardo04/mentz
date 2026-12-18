@@ -39,6 +39,11 @@ void main() {
       expect(MuscleMapperGroups.groupOf(Muscle.upperTrapezius), 'Trapézio');
     });
 
+    test('adutores acendem a região da virilha do boneco', () {
+      expect(MuscleMapperGroups.musclesOfName('Adutores'), {Muscle.groin});
+      expect(MuscleMapperGroups.groupOf(Muscle.groin), 'Adutores');
+    });
+
     test('regiões sem grupamento no app não respondem ao toque', () {
       expect(MuscleMapperGroups.groupOf(Muscle.neck), isNull);
       expect(MuscleMapperGroups.groupOf(Muscle.tibialis), isNull);

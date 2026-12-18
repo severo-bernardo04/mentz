@@ -71,6 +71,7 @@ abstract final class MuscleAnalysisService {
   /// | Posterior de coxa | hamstrings                     |
   /// | Glúteos           | glutes                         |
   /// | Panturrilha       | calves                         |
+  /// | Adutores          | groin                          |
   static const _groupKeywords = <String, List<String>>{
     'Peito': ['peitoral', 'peito', 'serrátil'],
     'Trapézio': ['trapézio'],
@@ -84,6 +85,8 @@ abstract final class MuscleAnalysisService {
     'Posterior de coxa': ['isquiotibiais', 'posterior'],
     'Glúteos': ['glúteo'],
     'Panturrilha': ['panturrilha', 'sóleo', 'pés'],
+    // Adutores do quadril (cadeira adutora; também auxiliam no agachamento)
+    'Adutores': ['adutor'],
   };
 
   /// Nomes dos grupamentos conhecidos (os que aparecem no boneco anatômico).

@@ -147,6 +147,7 @@ void main() {
       expect(MuscleAnalysisService.groupOf('Braquiorradial'), 'Antebraço');
       expect(MuscleAnalysisService.groupOf('Braquial'), 'Bíceps');
       expect(MuscleAnalysisService.groupOf('Bíceps (cabeça curta)'), 'Bíceps');
+      expect(MuscleAnalysisService.groupOf('Adutores'), 'Adutores');
       expect(MuscleAnalysisService.groupOf('Músculo novo'), 'Músculo novo');
     });
 

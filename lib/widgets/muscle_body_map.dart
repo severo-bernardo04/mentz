@@ -21,6 +21,8 @@ abstract final class MuscleMapperGroups {
     'Posterior de coxa': {MuscleGroup.hamstrings},
     'Glúteos': {MuscleGroup.glutes},
     'Panturrilha': {MuscleGroup.calves},
+    // A região "groin" do boneco reúne os adutores (longo, magno, pectíneo e grácil)
+    'Adutores': {MuscleGroup.groin},
   };
 
   /// Músculos do boneco que acendem para [group]; vazio se o grupamento
