@@ -539,14 +539,15 @@
     "instructions": "De costas para a polia, segure o pegador com uma mão, com o braço acima da cabeça e o cotovelo apontado para frente. Estenda o cotovelo até o braço ficar reto e volte devagar até o alongamento. Repita com o outro braço."
   },
   {
-    "id": "forearms-curls",
-    "name": "Rosca de punho",
-    "nameEn": "Forearms Curls",
+    "id": "reverse-cable-curl-with-wrist-extension",
+    "name": "Rosca inversa na polia com extensão de punho",
+    "nameEn": "Reverse Cable Curl with Wrist Extension",
     "muscle": "Antebraço",
-    "primaryMuscle": "Flexores do antebraço",
-    "highActivationMuscles": [],
-    "secondaryMuscles": [],
-    "instructions": "Com os antebraços apoiados e as mãos para fora do apoio, segure a carga com as palmas para cima. Deixe o punho descer até o alongamento e flexione o punho trazendo a carga para cima, sem mover os antebraços."
+    "primaryMuscle": "Braquiorradial",
+    "highActivationMuscles": ["Braquial", "Extensores do antebraço"],
+    "secondaryMuscles": ["Bíceps"],
+    "equipment": "Polia baixa e barra",
+    "instructions": "De frente para a polia baixa, segure a barra com pegada pronada (palmas para baixo) e os cotovelos ao lado do corpo. Flexione os cotovelos como numa rosca e, ao mesmo tempo, estenda o punho levando o dorso das mãos para cima, chegando ao topo com o punho \"enrolado\". Desça devagar desfazendo os dois movimentos juntos."
   },
   {
     "id": "forearms-press-downs",
