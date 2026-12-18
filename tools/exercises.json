@@ -1,300 +1,509 @@
 [
   {
-    "id": "supino-reto",
-    "name": "Supino reto",
-    "nameEn": "Barbell Flat Bench Press",
-    "muscle": "Peito",
-    "primaryMuscle": "Peitoral maior",
-    "highActivationMuscles": [
-      "Tríceps",
-      "Deltoide anterior"
-    ],
-    "secondaryMuscles": [
-      "Serrátil anterior",
-      "Core"
-    ],
-    "equipment": "Barra e banco reto",
-    "instructions": "Deite no banco, mantenha os pés firmes no chão, desça a barra controladamente até o terço inferior do esterno e empurre estendendo os braços."
+    "id": "squats",
+    "name": "Agachamento livre",
+    "nameEn": "Squats",
+    "muscle": "Quadríceps",
+    "primaryMuscle": "Quadríceps",
+    "highActivationMuscles": ["Glúteo máximo", "Adutores"],
+    "secondaryMuscles": ["Isquiotibiais", "Lombar (eretores da espinha)", "Core"],
+    "equipment": "Barra e rack"
   },
   {
-    "id": "supino-inclinado-com-halteres",
-    "name": "Supino inclinado com halteres",
-    "nameEn": "Incline Dumbbell Bench Press",
+    "id": "leg-press",
+    "name": "Leg press",
+    "nameEn": "Leg Press",
+    "muscle": "Quadríceps",
+    "primaryMuscle": "Quadríceps",
+    "highActivationMuscles": ["Glúteo máximo"],
+    "secondaryMuscles": ["Adutores", "Isquiotibiais"],
+    "equipment": "Máquina de leg press"
+  },
+  {
+    "id": "leg-extensions",
+    "name": "Cadeira extensora",
+    "nameEn": "Leg Extensions",
+    "muscle": "Quadríceps",
+    "primaryMuscle": "Quadríceps (reto femoral)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Cadeira extensora"
+  },
+  {
+    "id": "seated-leg-curls",
+    "name": "Cadeira flexora",
+    "nameEn": "Seated Leg Curls",
+    "muscle": "Posterior de coxa",
+    "primaryMuscle": "Isquiotibiais",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Panturrilha (gastrocnêmio)"],
+    "equipment": "Cadeira flexora"
+  },
+  {
+    "id": "deadlifts",
+    "name": "Terra",
+    "nameEn": "Deadlifts",
+    "muscle": "Costas",
+    "primaryMuscle": "Lombar (eretores da espinha)",
+    "highActivationMuscles": ["Quadríceps", "Glúteo máximo", "Isquiotibiais"],
+    "secondaryMuscles": ["Trapézio superior", "Grande dorsal", "Flexores do antebraço", "Core"],
+    "equipment": "Barra"
+  },
+  {
+    "id": "stiff",
+    "name": "Stiff",
+    "nameEn": "Stiff",
+    "muscle": "Posterior de coxa",
+    "primaryMuscle": "Isquiotibiais",
+    "highActivationMuscles": ["Glúteo máximo", "Lombar (eretores da espinha)"],
+    "secondaryMuscles": ["Trapézio superior", "Flexores do antebraço"],
+    "equipment": "Barra"
+  },
+  {
+    "id": "romanian-deadlifts",
+    "name": "Terra romeno",
+    "nameEn": "Romanian Deadlifts",
+    "muscle": "Posterior de coxa",
+    "primaryMuscle": "Isquiotibiais",
+    "highActivationMuscles": ["Glúteo máximo"],
+    "secondaryMuscles": ["Lombar (eretores da espinha)", "Trapézio superior", "Flexores do antebraço"],
+    "equipment": "Barra"
+  },
+  {
+    "id": "hip-thrusts",
+    "name": "Elevação pélvica",
+    "nameEn": "Hip Thrusts",
+    "muscle": "Glúteos",
+    "primaryMuscle": "Glúteo máximo",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Lombar (eretores da espinha)", "Isquiotibiais", "Quadríceps"],
+    "equipment": "Barra e banco"
+  },
+  {
+    "id": "hip-abductions",
+    "name": "Cadeira abdutora",
+    "nameEn": "Hip Abductions",
+    "muscle": "Glúteos",
+    "primaryMuscle": "Glúteo médio",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Cadeira abdutora"
+  },
+  {
+    "id": "hip-adductions",
+    "name": "Cadeira adutora",
+    "nameEn": "Hip Adductions",
+    "muscle": "Adutores",
+    "primaryMuscle": "Adutores",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Cadeira adutora"
+  },
+  {
+    "id": "standing-calf-raises",
+    "name": "Panturrilha em pé",
+    "nameEn": "Standing Calf Raises",
+    "muscle": "Panturrilha",
+    "primaryMuscle": "Panturrilha (gastrocnêmio)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Sóleo"],
+    "equipment": "Máquina de panturrilha em pé"
+  },
+  {
+    "id": "traditional-bench-press",
+    "name": "Supino reto",
+    "nameEn": "Traditional Bench Press",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral maior",
+    "highActivationMuscles": ["Tríceps", "Deltoide anterior"],
+    "secondaryMuscles": ["Serrátil anterior"],
+    "equipment": "Barra e banco reto"
+  },
+  {
+    "id": "30-incline-dumbbell-bench-press",
+    "name": "Supino inclinado 30° com halteres",
+    "nameEn": "30° Incline Dumbbell Bench Press",
     "muscle": "Peito",
     "primaryMuscle": "Peitoral superior",
-    "highActivationMuscles": [
-      "Deltoide anterior",
-      "Tríceps"
-    ],
-    "secondaryMuscles": [
-      "Serrátil anterior",
-      "Core"
-    ],
-    "equipment": "Halteres e banco inclinado 30-45°",
-    "instructions": "Posicione os halteres na altura do peito superior com banco a 30-45 graus, empurre convergindo levemente no topo sem bater os halteres."
+    "highActivationMuscles": ["Deltoide anterior"],
+    "secondaryMuscles": ["Tríceps"],
+    "equipment": "Halteres e banco inclinado a 30°"
   },
   {
-    "id": "crucifixo-na-maquina",
-    "name": "Crucifixo na máquina",
-    "nameEn": "Machine Chest Fly / Pec Deck",
+    "id": "smith-30-incline-press",
+    "name": "Supino inclinado 30° no Smith",
+    "nameEn": "Smith 30° Incline Press",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral superior",
+    "highActivationMuscles": ["Deltoide anterior"],
+    "secondaryMuscles": ["Tríceps"],
+    "equipment": "Smith e banco inclinado a 30°"
+  },
+  {
+    "id": "30-incline-dumbbell-flies",
+    "name": "Crucifixo inclinado 30° com halteres",
+    "nameEn": "30° Incline Dumbbell Flies",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral superior",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Deltoide anterior"],
+    "equipment": "Halteres e banco inclinado a 30°"
+  },
+  {
+    "id": "incline-crossover-flies-high-bench",
+    "name": "Crossover inclinado no banco alto",
+    "nameEn": "Incline Crossover Flies: High Bench",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral superior",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Deltoide anterior"],
+    "equipment": "Polias e banco inclinado"
+  },
+  {
+    "id": "pec-deck",
+    "name": "Voador",
+    "nameEn": "Pec Deck",
     "muscle": "Peito",
     "primaryMuscle": "Peitoral maior",
-    "highActivationMuscles": [
-      "Deltoide anterior"
-    ],
-    "secondaryMuscles": [
-      "Bíceps (cabeça curta)"
-    ],
-    "equipment": "Máquina Pec Deck",
-    "instructions": "Ajuste o assento para que as manoplas fiquem na altura do meio do peito. Aproxime os braços em arco focando na contração máxima."
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Deltoide anterior"],
+    "equipment": "Máquina voador"
   },
   {
-    "id": "triceps-testa",
-    "name": "Tríceps testa",
-    "nameEn": "Skull Crusher / Lying Triceps Extension",
+    "id": "leaned-pec-deck",
+    "name": "Voador com tronco inclinado à frente",
+    "nameEn": "Leaned Pec Deck",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral superior",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Deltoide anterior"],
+    "equipment": "Máquina voador, tronco inclinado para frente"
+  },
+  {
+    "id": "dips",
+    "name": "Paralelas",
+    "nameEn": "Dips",
     "muscle": "Tríceps",
     "primaryMuscle": "Tríceps",
-    "highActivationMuscles": [
-      "Antebraço"
-    ],
-    "secondaryMuscles": [
-      "Deltoide anterior"
-    ],
-    "equipment": "Barra W / Halteres e banco",
-    "instructions": "Deitado no banco com os braços verticais, flexione apenas os cotovelos descendo a barra até próximo à testa e estenda."
+    "highActivationMuscles": ["Peitoral maior", "Deltoide anterior"],
+    "secondaryMuscles": ["Core"],
+    "equipment": "Barras paralelas e cinto de carga"
   },
   {
-    "id": "triceps-na-polia",
-    "name": "Tríceps na polia",
-    "nameEn": "Triceps Cable Pushdown",
+    "id": "close-grip-bench-press",
+    "name": "Supino fechado",
+    "nameEn": "Close Grip Bench Press",
     "muscle": "Tríceps",
     "primaryMuscle": "Tríceps",
-    "highActivationMuscles": [
-      "Antebraço"
-    ],
-    "secondaryMuscles": [
-      "Peitoral",
-      "Abdômen"
-    ],
-    "equipment": "Polia alta com barra reta ou corda",
-    "instructions": "Mantenha os cotovelos fixos junto ao tronco, empurre o cabo para baixo até a extensão completa dos cotovelos."
+    "highActivationMuscles": ["Peitoral maior", "Deltoide anterior"],
+    "secondaryMuscles": [],
+    "equipment": "Barra e banco reto"
   },
   {
-    "id": "puxada-frontal",
-    "name": "Puxada frontal",
-    "nameEn": "Lat Pulldown",
+    "id": "close-grip-chest-press",
+    "name": "Supino articulado com pegada fechada",
+    "nameEn": "Close Grip Chest Press",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral superior",
+    "highActivationMuscles": ["Tríceps", "Deltoide anterior"],
+    "secondaryMuscles": [],
+    "equipment": "Máquina de supino articulada com anilhas (movimento em arco para cima)"
+  },
+  {
+    "id": "cross-bench-dumbbell-pullover",
+    "name": "Pullover transversal com halter",
+    "nameEn": "Cross-Bench Dumbbell Pullover",
+    "muscle": "Peito",
+    "primaryMuscle": "Peitoral maior",
+    "highActivationMuscles": ["Grande dorsal", "Tríceps (cabeça longa)"],
+    "secondaryMuscles": ["Serrátil anterior", "Redondo maior"],
+    "equipment": "Halter e banco atravessado sob as costas"
+  },
+  {
+    "id": "standing-cable-pullover",
+    "name": "Pullover na polia em pé",
+    "nameEn": "Standing Cable Pullover",
     "muscle": "Costas",
     "primaryMuscle": "Grande dorsal",
-    "highActivationMuscles": [
-      "Bíceps",
-      "Redondo maior"
-    ],
-    "secondaryMuscles": [
-      "Trapézio",
-      "Romboides",
-      "Antebraço"
-    ],
-    "equipment": "Polia alta com barra ampla",
-    "instructions": "Segure a barra com pegada pronada aberta, puxe em direção à parte superior do peito projetando o esterno para frente."
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Redondo maior", "Tríceps (cabeça longa)", "Peitoral maior", "Core"],
+    "equipment": "Polia alta"
   },
   {
-    "id": "remada-curvada",
-    "name": "Remada curvada",
-    "nameEn": "Bent-Over Barbell Row",
+    "id": "mentzer-pull-down",
+    "name": "Puxada Mentzer",
+    "nameEn": "Mentzer Pull Down",
     "muscle": "Costas",
-    "primaryMuscle": "Costas",
-    "highActivationMuscles": [
-      "Bíceps",
-      "Trapézio",
-      "Deltoide posterior"
-    ],
-    "secondaryMuscles": [
-      "Lombar",
-      "Glúteos",
-      "Isquiotibiais"
-    ],
-    "equipment": "Barra com anilhas",
-    "instructions": "Incline o tronco a cerca de 45°, mantenha a coluna neutra e puxe a barra em direção ao umbigo contraindo as escápulas."
+    "primaryMuscle": "Grande dorsal",
+    "highActivationMuscles": ["Bíceps"],
+    "secondaryMuscles": ["Redondo maior", "Romboides", "Trapézio inferior", "Peitoral maior"],
+    "equipment": "Polia alta, pegada supinada fechada"
   },
   {
-    "id": "rosca-direta",
-    "name": "Rosca direta",
-    "nameEn": "Barbell Biceps Curl",
+    "id": "weighted-pull-ups",
+    "name": "Barra fixa com carga",
+    "nameEn": "Weighted Pull Ups",
+    "muscle": "Costas",
+    "primaryMuscle": "Grande dorsal",
+    "highActivationMuscles": ["Bíceps"],
+    "secondaryMuscles": ["Trapézio inferior", "Redondo maior", "Romboides", "Braquiorradial", "Core"],
+    "equipment": "Barra fixa com pegada aberta pronada e cinto de carga"
+  },
+  {
+    "id": "wide-grip-row",
+    "name": "Remada com pegada aberta",
+    "nameEn": "Wide Grip Row",
+    "muscle": "Costas",
+    "primaryMuscle": "Romboides",
+    "highActivationMuscles": ["Trapézio médio", "Deltoide posterior"],
+    "secondaryMuscles": ["Trapézio inferior", "Grande dorsal", "Bíceps", "Braquiorradial"],
+    "equipment": "Remada cavalinho; depois halter (serrote), sempre com pegada aberta"
+  },
+  {
+    "id": "unilateral-low-row-cable",
+    "name": "Remada baixa unilateral na polia",
+    "nameEn": "Unilateral Low Row: Cable",
+    "muscle": "Costas",
+    "primaryMuscle": "Grande dorsal",
+    "highActivationMuscles": ["Romboides", "Trapézio médio"],
+    "secondaryMuscles": ["Deltoide posterior", "Bíceps"],
+    "equipment": "Polia baixa"
+  },
+  {
+    "id": "barbell-bent-over-row",
+    "name": "Remada curvada com barra",
+    "nameEn": "Barbell Bent Over Row",
+    "muscle": "Costas",
+    "primaryMuscle": "Grande dorsal",
+    "highActivationMuscles": ["Trapézio médio", "Romboides", "Lombar (eretores da espinha)", "Deltoide posterior"],
+    "secondaryMuscles": ["Trapézio inferior", "Bíceps", "Isquiotibiais"],
+    "equipment": "Barra"
+  },
+  {
+    "id": "kelso-shrugs",
+    "name": "Encolhimento Kelso",
+    "nameEn": "Kelso Shrugs",
+    "muscle": "Trapézio",
+    "primaryMuscle": "Trapézio médio",
+    "highActivationMuscles": ["Romboides"],
+    "secondaryMuscles": ["Trapézio inferior", "Trapézio superior"]
+  },
+  {
+    "id": "military-press",
+    "name": "Desenvolvimento militar",
+    "nameEn": "Military Press",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide anterior",
+    "highActivationMuscles": ["Deltoide lateral", "Tríceps", "Trapézio superior"],
+    "secondaryMuscles": ["Peitoral superior", "Serrátil anterior", "Core"],
+    "equipment": "Barra"
+  },
+  {
+    "id": "lateral-raises",
+    "name": "Elevação lateral com halteres",
+    "nameEn": "Lateral Raises",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide lateral",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Trapézio superior", "Deltoide anterior"],
+    "equipment": "Halteres"
+  },
+  {
+    "id": "machine-lateral-raises",
+    "name": "Elevação lateral na máquina",
+    "nameEn": "Machine Lateral Raises",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide lateral",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Trapézio superior"],
+    "equipment": "Máquina de elevação lateral"
+  },
+  {
+    "id": "cable-lateral-raises",
+    "name": "Elevação lateral na polia",
+    "nameEn": "Cable Lateral Raises",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide lateral",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Trapézio superior"],
+    "equipment": "Polia baixa"
+  },
+  {
+    "id": "cable-lateral-raises-hand-height",
+    "name": "Elevação lateral na polia na altura da mão",
+    "nameEn": "Cable Lateral Raises: Hand Height",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide lateral",
+    "highActivationMuscles": [],
+    "secondaryMuscles": ["Trapézio superior"],
+    "equipment": "Polia regulada na altura da mão"
+  },
+  {
+    "id": "complete-lateral-raises",
+    "name": "Elevação lateral completa",
+    "nameEn": "Complete Lateral Raises",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide lateral",
+    "highActivationMuscles": ["Trapézio superior", "Serrátil anterior"],
+    "secondaryMuscles": ["Deltoide anterior"],
+    "equipment": "Halteres"
+  },
+  {
+    "id": "complete-frontal-raises-straight-barbell-underhand-grip",
+    "name": "Elevação frontal completa com barra reta supinada",
+    "nameEn": "Complete Frontal Raises: Straight Barbell, Underhand Grip",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide anterior",
+    "highActivationMuscles": ["Peitoral superior"],
+    "secondaryMuscles": ["Trapézio superior", "Serrátil anterior"],
+    "equipment": "Barra reta, pegada supinada"
+  },
+  {
+    "id": "reverse-flies",
+    "name": "Crucifixo inverso",
+    "nameEn": "Reverse Flies",
+    "muscle": "Ombros",
+    "primaryMuscle": "Deltoide posterior",
+    "highActivationMuscles": ["Trapézio médio"],
+    "secondaryMuscles": ["Romboides"]
+  },
+  {
+    "id": "straight-barbell-biceps-curls",
+    "name": "Rosca direta com barra reta",
+    "nameEn": "Straight Barbell Biceps Curls",
     "muscle": "Bíceps",
     "primaryMuscle": "Bíceps",
-    "highActivationMuscles": [
-      "Braquial",
-      "Braquiorradial"
-    ],
-    "secondaryMuscles": [
-      "Antebraço",
-      "Deltoide anterior"
-    ],
-    "equipment": "Barra reta ou W",
-    "instructions": "Em pé com postura ereta, flexione os cotovelos elevando a barra sem balançar o corpo, controlando a fase excêntrica."
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial", "Deltoide anterior"],
+    "equipment": "Barra reta"
   },
   {
-    "id": "rosca-martelo",
-    "name": "Rosca martelo",
-    "nameEn": "Dumbbell Hammer Curl",
+    "id": "cable-biceps-curls-rotating-bar",
+    "name": "Rosca na polia com barra giratória",
+    "nameEn": "Cable Biceps Curls: Rotating Bar",
     "muscle": "Bíceps",
     "primaryMuscle": "Bíceps",
-    "highActivationMuscles": [
-      "Braquiorradial (Antebraço)",
-      "Braquial"
-    ],
-    "secondaryMuscles": [
-      "Antebraço"
-    ],
-    "equipment": "Halteres",
-    "instructions": "Segure os halteres com pegada neutra (palmas voltadas para dentro) e flexione os antebraços alternada ou simultaneamente."
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial"],
+    "equipment": "Polia baixa e barra rotativa"
   },
   {
-    "id": "agachamento-livre",
-    "name": "Agachamento livre",
-    "nameEn": "Barbell Back Squat",
-    "muscle": "Quadríceps",
-    "primaryMuscle": "Quadríceps",
-    "highActivationMuscles": [
-      "Glúteos"
-    ],
-    "secondaryMuscles": [
-      "Isquiotibiais",
-      "Lombar",
-      "Panturrilha",
-      "Abdômen"
-    ],
-    "equipment": "Barra olímpica e suporte de agachamento",
-    "instructions": "Apoie a barra sobre o trapézio, pés alinhados aos ombros. Flexione quadris e joelhos até passar da linha paralela mantendo o peito erguido."
+    "id": "cable-stretched-biceps-curls",
+    "name": "Rosca alongada na polia",
+    "nameEn": "Cable Stretched Biceps Curls",
+    "muscle": "Bíceps",
+    "primaryMuscle": "Bíceps (cabeça longa)",
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial"],
+    "equipment": "Polia baixa"
   },
   {
-    "id": "leg-press-45",
-    "name": "Leg press 45°",
-    "nameEn": "45° Leg Press",
-    "muscle": "Quadríceps",
-    "primaryMuscle": "Quadríceps",
-    "highActivationMuscles": [
-      "Glúteos"
-    ],
-    "secondaryMuscles": [
-      "Isquiotibiais",
-      "Panturrilha"
-    ],
-    "equipment": "Aparelho Leg Press 45°",
-    "instructions": "Pés na plataforma na largura dos ombros, destrave a máquina e desça a plataforma até 90 graus de flexão nos joelhos sem arredondar a lombar."
+    "id": "inclined-bench-biceps-curls",
+    "name": "Rosca no banco inclinado",
+    "nameEn": "Inclined Bench Biceps Curls",
+    "muscle": "Bíceps",
+    "primaryMuscle": "Bíceps (cabeça longa)",
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial"],
+    "equipment": "Halteres e banco inclinado"
   },
   {
-    "id": "desenvolvimento-com-halteres",
-    "name": "Desenvolvimento com halteres",
-    "nameEn": "Dumbbell Shoulder Press",
-    "muscle": "Ombros",
-    "primaryMuscle": "Deltoides",
-    "highActivationMuscles": [
-      "Tríceps",
-      "Trapézio"
-    ],
-    "secondaryMuscles": [
-      "Peitoral superior",
-      "Core"
-    ],
-    "equipment": "Halteres e banco com encosto",
-    "instructions": "Sentado com encosto a 90°, inicie com os halteres na altura das orelhas e empurre verticalmente até a extensão dos braços."
+    "id": "spider-curls",
+    "name": "Rosca spider",
+    "nameEn": "Spider Curls",
+    "muscle": "Bíceps",
+    "primaryMuscle": "Bíceps (cabeça curta)",
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial"],
+    "equipment": "Banco inclinado"
   },
   {
-    "id": "elevacao-lateral",
-    "name": "Elevação lateral",
-    "nameEn": "Dumbbell Lateral Raise",
-    "muscle": "Ombros",
-    "primaryMuscle": "Deltoides",
-    "highActivationMuscles": [
-      "Trapézio",
-      "Deltoide anterior"
-    ],
-    "secondaryMuscles": [
-      "Deltoide posterior",
-      "Antebraço"
-    ],
-    "equipment": "Halteres",
-    "instructions": "Com leve flexão nos cotovelos, eleve os braços lateralmente até a altura dos ombros, controlando a descida."
+    "id": "scott-biceps-curls-open-angle-dumbbell",
+    "name": "Rosca Scott com halter em ângulo aberto",
+    "nameEn": "Scott Biceps Curls: Open Angle, Dumbbell",
+    "muscle": "Bíceps",
+    "primaryMuscle": "Bíceps (cabeça curta)",
+    "highActivationMuscles": ["Braquial"],
+    "secondaryMuscles": ["Braquiorradial"],
+    "equipment": "Halter e banco Scott"
   },
   {
-    "id": "levantamento-terra",
-    "name": "Levantamento terra",
-    "nameEn": "Deadlift",
-    "muscle": "Costas",
-    "primaryMuscle": "Lombar",
-    "highActivationMuscles": [
-      "Glúteos",
-      "Isquiotibiais",
-      "Costas"
-    ],
-    "secondaryMuscles": [
-      "Quadríceps",
-      "Trapézio",
-      "Antebraço",
-      "Abdômen"
-    ],
-    "equipment": "Barra olímpica no chão",
-    "instructions": "Pés sob a barra na largura dos quadris, pegada pronada ou mista. Suba estendendo quadris e joelhos simultaneamente com a barra colada ao corpo."
+    "id": "close-angle-hammer-curls-dumbbells",
+    "name": "Rosca martelo com halteres em ângulo fechado",
+    "nameEn": "Close Angle Hammer Curls: Dumbbells",
+    "muscle": "Bíceps",
+    "primaryMuscle": "Braquial",
+    "highActivationMuscles": ["Braquiorradial"],
+    "secondaryMuscles": ["Bíceps"],
+    "equipment": "Halteres"
   },
   {
-    "id": "mesa-flexora",
-    "name": "Mesa flexora",
-    "nameEn": "Lying Leg Curl",
-    "muscle": "Posterior",
-    "primaryMuscle": "Isquiotibiais",
-    "highActivationMuscles": [
-      "Glúteos"
-    ],
-    "secondaryMuscles": [
-      "Panturrilha"
-    ],
-    "equipment": "Mesa flexora",
-    "instructions": "Deite de bruços com o rolo logo acima dos tornozelos. Flexione as pernas aproximando os calcanhares dos glúteos."
+    "id": "triceps-press-down-v-bar",
+    "name": "Tríceps na polia com barra V",
+    "nameEn": "Triceps Press Down: V Bar",
+    "muscle": "Tríceps",
+    "primaryMuscle": "Tríceps (cabeça lateral)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia alta e barra V"
   },
   {
-    "id": "cadeira-extensora",
-    "name": "Cadeira extensora",
-    "nameEn": "Leg Extension",
-    "muscle": "Quadríceps",
-    "primaryMuscle": "Quadríceps",
-    "highActivationMuscles": [
-      "Quadríceps"
-    ],
-    "secondaryMuscles": [
-      "Core"
-    ],
-    "equipment": "Cadeira extensora",
-    "instructions": "Sentado com as costas no encosto, estenda os joelhos até a contração máxima do quadríceps no topo."
+    "id": "triceps-press-down-rope",
+    "name": "Tríceps na polia com corda",
+    "nameEn": "Triceps Press Down: Rope",
+    "muscle": "Tríceps",
+    "primaryMuscle": "Tríceps (cabeça lateral)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia alta e corda"
   },
   {
-    "id": "gemeos-sentado",
-    "name": "Gêmeos sentado",
-    "nameEn": "Seated Calf Raise",
-    "muscle": "Panturrilha",
-    "primaryMuscle": "Panturrilha",
-    "highActivationMuscles": [
-      "Sóleo"
-    ],
-    "secondaryMuscles": [
-      "Pés"
-    ],
-    "equipment": "Aparelho de panturrilha sentado",
-    "instructions": "Apoie a ponta dos pés na plataforma e o rolo sobre as coxas. Abaixe os calcanhares alongando e empurre para cima na ponta dos pés."
+    "id": "skull-crushers-cable",
+    "name": "Tríceps testa na polia",
+    "nameEn": "Skull Crushers: Cable",
+    "muscle": "Tríceps",
+    "primaryMuscle": "Tríceps (cabeça longa)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia e banco reto"
   },
   {
-    "id": "abdominal-crunch",
-    "name": "Abdominal crunch",
-    "nameEn": "Abdominal Crunch",
-    "muscle": "Abdômen",
-    "primaryMuscle": "Abdômen",
-    "highActivationMuscles": [
-      "Oblíquos"
-    ],
-    "secondaryMuscles": [
-      "Transverso do abdômen"
-    ],
-    "equipment": "Colchonete",
-    "instructions": "Deitado de costas com joelhos dobrados, flexione o tronco aproximando as costelas dos quadris sem puxar a cabeça com as mãos."
+    "id": "french-press-cable",
+    "name": "Tríceps francês na polia",
+    "nameEn": "French Press: Cable",
+    "muscle": "Tríceps",
+    "primaryMuscle": "Tríceps (cabeça longa)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia"
+  },
+  {
+    "id": "single-arm-cable-french-press",
+    "name": "Tríceps francês unilateral na polia",
+    "nameEn": "Single Arm Cable French Press",
+    "muscle": "Tríceps",
+    "primaryMuscle": "Tríceps (cabeça longa)",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia"
+  },
+  {
+    "id": "forearms-curls",
+    "name": "Rosca de punho",
+    "nameEn": "Forearms Curls",
+    "muscle": "Antebraço",
+    "primaryMuscle": "Flexores do antebraço",
+    "highActivationMuscles": [],
+    "secondaryMuscles": []
+  },
+  {
+    "id": "forearms-press-downs",
+    "name": "Flexão de punho na polia alta",
+    "nameEn": "Forearms Press Downs",
+    "muscle": "Antebraço",
+    "primaryMuscle": "Flexores do antebraço",
+    "highActivationMuscles": [],
+    "secondaryMuscles": [],
+    "equipment": "Polia alta e barra reta giratória"
   }
 ]

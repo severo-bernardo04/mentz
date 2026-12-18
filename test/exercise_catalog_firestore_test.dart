@@ -5,6 +5,7 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentz/models/profile_models.dart';
 import 'package:mentz/services/exercise_catalog_service.dart';
+import 'package:mentz/services/muscle_analysis_service.dart';
 import 'package:mentz/services/training_chart_service.dart';
 import 'package:mentz/models/training_chart.dart';
 
@@ -98,8 +99,25 @@ void main() {
       for (final item in list) Exercise.fromMap(item['id'] as String, item),
     ];
 
-    expect(exercises, hasLength(18));
-    expect(exercises.map((e) => e.id).toSet(), hasLength(18));
+    expect(exercises, hasLength(51));
+    expect(exercises.map((e) => e.id).toSet(), hasLength(51));
     expect(exercises.every((e) => e.name.isNotEmpty), isTrue);
+
+    // Todo músculo cadastrado cai num grupamento que aparece no boneco
+    final known = MuscleAnalysisService.knownGroups.toSet();
+    for (final exercise in exercises) {
+      final muscles = [
+        exercise.displayPrimaryMuscle,
+        ...exercise.highActivationMuscles,
+        ...exercise.secondaryMuscles,
+      ];
+      for (final muscle in muscles) {
+        expect(
+          known,
+          contains(MuscleAnalysisService.groupOf(muscle)),
+          reason: '${exercise.id}: "$muscle" não tem grupamento conhecido',
+        );
+      }
+    }
   });
 }

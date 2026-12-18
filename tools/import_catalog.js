@@ -2,11 +2,14 @@
 
 /**
  * Importa o catálogo oficial (tools/exercises.json) para a coleção `exercises`
- * do Firestore. Adiciona o que é novo, atualiza o que mudou e nunca apaga.
+ * do Firestore. Adiciona o que é novo e atualiza o que mudou. Só apaga com
+ * --prune, que remove do banco os exercícios que saíram da lista oficial.
  *
  * Uso, com a chave de administrador indicada em GOOGLE_APPLICATION_CREDENTIALS:
- *   node tools/import_catalog.js --dry-run   mostra o que mudaria, sem gravar
- *   node tools/import_catalog.js             grava as mudanças
+ *   node tools/import_catalog.js --dry-run           mostra o que mudaria, sem gravar
+ *   node tools/import_catalog.js                     grava as mudanças
+ *   node tools/import_catalog.js --prune --dry-run   mostra também o que seria apagado
+ *   node tools/import_catalog.js --prune             grava e apaga o que saiu da lista
  */
 
 const fs = require('fs');
@@ -26,12 +29,15 @@ function validateCatalog(catalog) {
   }
 
   const seenIds = new Set();
+  // O nome em inglês também é único: é por ele que as planilhas de treino
+  // importadas encontram o exercício no catálogo
+  const seenNamesEn = new Set();
 
   catalog.forEach((exercise, index) => {
     const label = exercise.id || `posição ${index}`;
 
     if (typeof exercise.id !== 'string' || !ID_PATTERN.test(exercise.id)) {
-      throw new Error(`Identificador inválido em "${label}". Use algo como supino-reto.`);
+      throw new Error(`Identificador inválido em "${label}". Use algo como traditional-bench-press.`);
     }
     if (seenIds.has(exercise.id)) {
       throw new Error(`Identificador repetido: "${exercise.id}".`);
@@ -49,6 +55,12 @@ function validateCatalog(catalog) {
         throw new Error(`Campo "${field}" deve ser uma lista de textos em "${label}".`);
       }
     }
+
+    const nameEn = exercise.nameEn.trim().toLowerCase();
+    if (seenNamesEn.has(nameEn)) {
+      throw new Error(`Nome em inglês repetido: "${exercise.nameEn}".`);
+    }
+    seenNamesEn.add(nameEn);
   });
 }
 
@@ -64,9 +76,19 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 
-/** Calcula o que fazer, comparando a lista oficial com os documentos atuais. */
-function planImport(catalog, existing) {
-  const plan = { toAdd: [], toUpdate: [], unchanged: [], onlyInFirestore: [] };
+/**
+ * Calcula o que fazer, comparando a lista oficial com os documentos atuais.
+ * Com `prune`, o que existe só no banco vai para `toDelete`; sem ele, apenas
+ * aparece em `onlyInFirestore` como aviso.
+ */
+function planImport(catalog, existing, { prune = false } = {}) {
+  const plan = {
+    toAdd: [],
+    toUpdate: [],
+    unchanged: [],
+    onlyInFirestore: [],
+    toDelete: [],
+  };
   const catalogIds = new Set(catalog.map((exercise) => exercise.id));
 
   for (const { id, ...fields } of catalog) {
@@ -82,6 +104,7 @@ function planImport(catalog, existing) {
   for (const id of existing.keys()) {
     if (!catalogIds.has(id)) plan.onlyInFirestore.push(id);
   }
+  if (prune) plan.toDelete = [...plan.onlyInFirestore];
 
   return plan;
 }
@@ -89,12 +112,16 @@ function planImport(catalog, existing) {
 function printPlan(plan) {
   for (const { id } of plan.toAdd) console.log(`  + adicionar  ${id}`);
   for (const { id } of plan.toUpdate) console.log(`  ~ atualizar  ${id}`);
+  for (const id of plan.toDelete) console.log(`  - apagar     ${id}`);
   for (const id of plan.onlyInFirestore) {
-    console.log(`  ! fora da lista, mantido no banco: ${id}`);
+    if (!plan.toDelete.includes(id)) {
+      console.log(`  ! fora da lista, mantido no banco: ${id}`);
+    }
   }
   console.log(
     `\nResumo: ${plan.toAdd.length} para adicionar, ` +
       `${plan.toUpdate.length} para atualizar, ` +
+      `${plan.toDelete.length} para apagar, ` +
       `${plan.unchanged.length} iguais.`,
   );
 }
@@ -121,27 +148,34 @@ async function readExisting(collection) {
   return new Map(snapshot.docs.map((doc) => [doc.id, doc.data()]));
 }
 
-/** Grava em lotes. `set` substitui o documento, removendo campos que saíram. */
+/**
+ * Grava em lotes de até 500 operações (limite do Firestore). `set` substitui o
+ * documento, removendo campos que saíram; `delete` apaga os que saíram da lista.
+ */
 async function applyPlan(db, collection, plan) {
-  const writes = [...plan.toAdd, ...plan.toUpdate];
+  const operations = [
+    ...[...plan.toAdd, ...plan.toUpdate].map(({ id, fields }) => (batch) =>
+      batch.set(collection.doc(id), fields),
+    ),
+    ...plan.toDelete.map((id) => (batch) => batch.delete(collection.doc(id))),
+  ];
 
-  for (let start = 0; start < writes.length; start += BATCH_LIMIT) {
+  for (let start = 0; start < operations.length; start += BATCH_LIMIT) {
     const batch = db.batch();
-    for (const { id, fields } of writes.slice(start, start + BATCH_LIMIT)) {
-      batch.set(collection.doc(id), fields);
-    }
+    for (const apply of operations.slice(start, start + BATCH_LIMIT)) apply(batch);
     await batch.commit();
   }
 }
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
+  const prune = process.argv.includes('--prune');
   const catalog = JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8'));
   validateCatalog(catalog);
 
   const db = connect();
   const collection = db.collection(COLLECTION);
-  const plan = planImport(catalog, await readExisting(collection));
+  const plan = planImport(catalog, await readExisting(collection), { prune });
 
   printPlan(plan);
 

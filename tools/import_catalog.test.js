@@ -19,12 +19,12 @@ const valid = (overrides = {}) => ({
 
 const fieldsOf = ({ id, ...fields }) => fields;
 
-test('a lista oficial é válida e tem 18 exercícios', () => {
+test('a lista oficial é válida e tem 51 exercícios', () => {
   const file = path.join(__dirname, 'exercises.json');
   const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
 
   assert.doesNotThrow(() => validateCatalog(catalog));
-  assert.strictEqual(catalog.length, 18);
+  assert.strictEqual(catalog.length, 51);
 });
 
 test('adiciona o que ainda não existe', () => {
@@ -75,10 +75,29 @@ test('apenas avisa sobre exercício que saiu da lista', () => {
   const plan = planImport([valid()], existing);
 
   assert.deepStrictEqual(plan.onlyInFirestore, ['antigo']);
+  assert.deepStrictEqual(plan.toDelete, []);
+});
+
+test('com prune, apaga só o que saiu da lista', () => {
+  const existing = new Map([
+    ['antigo', fieldsOf(valid())],
+    ['supino-reto', fieldsOf(valid())],
+  ]);
+
+  const plan = planImport([valid()], existing, { prune: true });
+
+  assert.deepStrictEqual(plan.toDelete, ['antigo']);
+  assert.deepStrictEqual(plan.unchanged, ['supino-reto']);
+});
+
+test('recusa nome em inglês repetido, mesmo com caixa diferente', () => {
+  const other = valid({ id: 'supino-2', nameEn: 'BENCH PRESS' });
+
+  assert.throws(() => validateCatalog([valid(), other]), /inglês repetido/);
 });
 
 test('recusa identificador repetido ou inválido e campo faltando', () => {
-  assert.throws(() => validateCatalog([valid(), valid()]), /repetido/);
+  assert.throws(() => validateCatalog([valid(), valid()]), /Identificador repetido/);
   assert.throws(() => validateCatalog([valid({ id: 'Supino Reto' })]), /inválido/);
   assert.throws(() => validateCatalog([valid({ nameEn: '' })]), /nameEn/);
   assert.throws(() => validateCatalog([]), /vazia/);
