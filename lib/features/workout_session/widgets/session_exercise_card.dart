@@ -10,6 +10,8 @@ import '../../../widgets/half_step_field.dart';
 /// ([executed] preenchido), permite informar carga e repetições de cada série,
 /// marcar o exercício como feito e colore as repetições conforme a faixa.
 /// Os campos vazios mostram, como dica, os valores do último treino.
+/// Se o exercício aceita mais de um modo (unilateral/bilateral) ou equipamento,
+/// mostra qual está marcado e permite trocar.
 class SessionExerciseCard extends StatelessWidget {
   final int index;
 
@@ -24,6 +26,9 @@ class SessionExerciseCard extends StatelessWidget {
   /// Séries do último treino em que o exercício foi feito (dicas dos campos).
   final List<ExecutedSet> previousSets;
 
+  /// Dados do catálogo, de onde vêm os modos e equipamentos aceitos.
+  final Exercise? catalogExercise;
+
   const SessionExerciseCard({
     super.key,
     required this.index,
@@ -31,6 +36,7 @@ class SessionExerciseCard extends StatelessWidget {
     this.executed,
     this.onChanged,
     this.previousSets = const [],
+    this.catalogExercise,
   }) : assert(planned != null || executed != null);
 
   /// Marca ou desmarca "feito". Só marca com todas as séries preenchidas.
@@ -62,6 +68,8 @@ class SessionExerciseCard extends StatelessWidget {
     final done = executed?.completed ?? false;
     final rest = planned?.restLabel;
     final name = planned?.name ?? executed!.name;
+    final catalog = catalogExercise;
+    final choosesMode = catalog?.allowsLateralityChoice ?? false;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -137,17 +145,105 @@ class SessionExerciseCard extends StatelessWidget {
                 for (final set in planned!.plannedSets) _PlannedSetChip(set),
               ],
             )
-          else
+          else ...[
+            if (choosesMode || (catalog?.allowsEquipmentChoice ?? false))
+              _VariationPicker(
+                exerciseIndex: index,
+                executed: executed,
+                catalog: catalog!,
+                onChanged: (exercise) => onChanged?.call(exercise),
+              ),
             _SetsTable(
               exerciseIndex: index,
+              usualLaterality: choosesMode ? catalog!.usualLaterality : null,
               sets: executed.sets,
               previousSets: previousSets,
               onChanged: (sets) => _changeSets(executed, sets),
             ),
+          ],
         ],
       ),
     );
   }
+}
+
+/// Escolha do equipamento e do modo do exercício. O modo vale para todas as
+/// séries; uma série diferente (ex: aquecimento) é trocada na própria linha.
+class _VariationPicker extends StatelessWidget {
+  final int exerciseIndex;
+  final ExecutedExercise executed;
+  final Exercise catalog;
+  final ValueChanged<ExecutedExercise> onChanged;
+
+  const _VariationPicker({
+    required this.exerciseIndex,
+    required this.executed,
+    required this.catalog,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final equipment = executed.equipment ?? catalog.usualEquipment;
+    // Só aparece marcado o modo que vale para todas as séries
+    final modes = {
+      for (final set in executed.sets) set.laterality ?? catalog.usualLaterality,
+    };
+
+    // Um grupo por linha, para não misturar equipamento com modo
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (catalog.allowsEquipmentChoice)
+          _group([
+            for (final option in catalog.equipmentVariants)
+              _chip(
+                key: Key('equipment_${exerciseIndex}_${option.id}'),
+                label: option.name,
+                selected: equipment?.id == option.id,
+                onTap: () => onChanged(executed.copyWith(equipment: option)),
+              ),
+          ]),
+        if (catalog.allowsLateralityChoice)
+          _group([
+            for (final mode in catalog.lateralities)
+              _chip(
+                key: Key('laterality_${exerciseIndex}_${mode.name}'),
+                label: mode.label,
+                selected: modes.length == 1 && modes.single == mode,
+                onTap: () => onChanged(
+                  executed.copyWith(
+                    sets: [
+                      for (final set in executed.sets)
+                        set.copyWith(laterality: mode),
+                    ],
+                  ),
+                ),
+              ),
+          ]),
+      ],
+    );
+  }
+
+  Widget _group(List<Widget> chips) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Wrap(spacing: 6, runSpacing: 6, children: chips),
+  );
+
+  Widget _chip({
+    required Key key,
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) => ChoiceChip(
+    key: key,
+    showCheckmark: false,
+    visualDensity: VisualDensity.compact,
+    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    label: Text(label),
+    selected: selected,
+    onSelected: (_) => onTap(),
+  );
 }
 
 /// Série planejada: faixa de repetições na cor do tipo, com marca de drop set.
@@ -190,6 +286,9 @@ class _SetsTable extends StatelessWidget {
   final int exerciseIndex;
   final List<ExecutedSet> sets;
   final List<ExecutedSet> previousSets;
+
+  /// Modo habitual, quando o exercício aceita os dois; null esconde a coluna.
+  final Laterality? usualLaterality;
   final ValueChanged<List<ExecutedSet>> onChanged;
 
   const _SetsTable({
@@ -197,7 +296,18 @@ class _SetsTable extends StatelessWidget {
     required this.sets,
     required this.previousSets,
     required this.onChanged,
+    this.usualLaterality,
   });
+
+  /// Mesma posição no último treino, se existir e tiver sido no mesmo modo.
+  ExecutedSet? _previousOf(int index) {
+    if (index >= previousSets.length) return null;
+    final previous = previousSets[index];
+    final sameMode =
+        (previous.laterality ?? usualLaterality) ==
+        (sets[index].laterality ?? usualLaterality);
+    return sameMode ? previous : null;
+  }
 
   void _replace(int index, ExecutedSet set) {
     onChanged([...sets]..[index] = set);
@@ -221,6 +331,11 @@ class _SetsTable extends StatelessWidget {
               width: 44,
               child: Text('Faixa', style: header, textAlign: TextAlign.center),
             ),
+            if (usualLaterality != null)
+              SizedBox(
+                width: _modeColumnWidth,
+                child: Text('Modo', style: header, textAlign: TextAlign.center),
+              ),
             const SizedBox(width: 8),
             Expanded(
               child: Text('Carga (kg)', style: header, textAlign: TextAlign.center),
@@ -245,14 +360,17 @@ class _SetsTable extends StatelessWidget {
             key: ValueKey('set_${exerciseIndex}_$i'),
             exerciseIndex: exerciseIndex,
             set: sets[i],
-            // Mesma posição no último treino, quando existir
-            previous: i < previousSets.length ? previousSets[i] : null,
+            usualLaterality: usualLaterality,
+            previous: _previousOf(i),
             onChanged: (set) => _replace(i, set),
           ),
       ],
     );
   }
 }
+
+/// Largura da coluna do modo (B/U) na tabela de séries.
+const double _modeColumnWidth = 36;
 
 /// Uma série: número na cor do tipo, faixa, carga e repetições, mais as
 /// etapas do drop set quando houver.
@@ -262,6 +380,9 @@ class _SetRow extends StatelessWidget {
 
   /// Mesma série no último treino, mostrada como dica nos campos vazios.
   final ExecutedSet? previous;
+
+  /// Modo habitual, quando o exercício aceita os dois.
+  final Laterality? usualLaterality;
   final ValueChanged<ExecutedSet> onChanged;
 
   const _SetRow({
@@ -270,6 +391,7 @@ class _SetRow extends StatelessWidget {
     required this.set,
     required this.onChanged,
     this.previous,
+    this.usualLaterality,
   });
 
   /// Dica de um campo: o valor do último treino, ou "0" se não houver.
@@ -292,6 +414,7 @@ class _SetRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final number = set.setNumber;
+    final usual = usualLaterality;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -312,6 +435,12 @@ class _SetRow extends StatelessWidget {
                   ),
                 ),
               ),
+              if (usual != null)
+                _ModeToggle(
+                  key: Key('mode_${exerciseIndex}_$number'),
+                  mode: set.laterality ?? usual,
+                  onChanged: (mode) => onChanged(set.copyWith(laterality: mode)),
+                ),
               const SizedBox(width: 8),
               Expanded(
                 child: _LoadCell(
@@ -365,6 +494,7 @@ class _SetRow extends StatelessWidget {
                               color: dropSetColor,
                             ),
                     ),
+                    if (usual != null) const SizedBox(width: _modeColumnWidth),
                     const SizedBox(width: 8),
                     Expanded(
                       child: HalfStepField(
@@ -411,6 +541,41 @@ class _SetRow extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Modo de uma série (B ou U); tocar troca para o outro.
+class _ModeToggle extends StatelessWidget {
+  final Laterality mode;
+  final ValueChanged<Laterality> onChanged;
+
+  const _ModeToggle({super.key, required this.mode, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
+    return SizedBox(
+      width: _modeColumnWidth,
+      height: 40,
+      child: Tooltip(
+        message: '${mode.label}. Toque para trocar.',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: () => onChanged(mode.opposite),
+          child: Center(
+            child: Text(
+              mode.shortLabel,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                color: cs.primary,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

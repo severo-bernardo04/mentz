@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../models/profile_models.dart';
 import '../../../models/training_chart.dart';
+import '../../../services/exercise_catalog_service.dart';
 import '../../../services/training_chart_service.dart';
 import '../../../services/training_history_service.dart';
 import '../../../services/workout_schedule_service.dart';
@@ -136,12 +137,33 @@ class WorkoutSessionController extends ChangeNotifier {
     return null;
   }
 
-  /// Séries do último treino em que o exercício foi feito, como referência.
+  /// Dados do catálogo do exercício na posição [index] de [allExercises], de
+  /// onde vêm os modos e equipamentos que ele aceita.
+  Exercise? catalogExerciseAt(int index) {
+    final id = allExercises[index].exerciseId;
+    return (id == null ? null : ExerciseCatalogService().findById(id)) ??
+        plannedAt(index)?.exercise;
+  }
+
+  /// Séries do último treino em que o exercício da posição [index] foi feito no
+  /// mesmo modo e equipamento, como referência: as cargas dos outros não servem.
   /// A sessão anterior em aberto não serve: ela é a que está sendo feita.
-  List<ExecutedSet> previousSetsFor(String? exerciseId) {
+  List<ExecutedSet> previousSetsAt(int index) {
     final active = _service.active;
+    final current = allExercises[index];
+    final catalog = catalogExerciseAt(index);
+
+    // Sem modo ou equipamento informado, valem os habituais do catálogo
+    Laterality? modeOf(ExecutedExercise e) =>
+        e.mainLaterality ?? catalog?.usualLaterality;
+    String? equipmentOf(ExecutedExercise e) =>
+        (e.equipment ?? catalog?.usualEquipment)?.id;
+
     return _history.previousSetsFor(
-      exerciseId,
+      current.exerciseId,
+      matches: (previous) =>
+          modeOf(previous) == modeOf(current) &&
+          equipmentOf(previous) == equipmentOf(current),
       excludeSessionId: active?.completingSessionId ?? active?.carriedSessionId,
     );
   }

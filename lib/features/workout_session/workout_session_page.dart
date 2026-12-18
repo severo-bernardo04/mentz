@@ -393,7 +393,8 @@ class _WorkoutSessionPageState extends State<WorkoutSessionPage>
           index: i,
           planned: c.plannedAt(i),
           executed: all[i],
-          previousSets: c.previousSetsFor(all[i].exerciseId),
+          catalogExercise: c.catalogExerciseAt(i),
+          previousSets: c.previousSetsAt(i),
           onChanged: (exercise) => c.updateExercise(i, exercise),
         );
 

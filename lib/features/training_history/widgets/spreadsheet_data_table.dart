@@ -232,6 +232,8 @@ class SpreadsheetDataTable extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (exercise.equipment != null)
+            _buildTag(exercise.equipment!.name, cs.primary),
           for (final set in exercise.sets)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
@@ -270,6 +272,15 @@ class SpreadsheetDataTable extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 6),
                       child: _buildTag('drop', dropSetColor),
                     ),
+                  // U = unilateral, B = bilateral, quando informado
+                  if (set.laterality != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Tooltip(
+                        message: set.laterality!.label,
+                        child: _buildTag(set.laterality!.shortLabel, cs.primary),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -278,7 +289,8 @@ class SpreadsheetDataTable extends StatelessWidget {
     );
   }
 
-  /// Etiqueta pequena e arredondada usada para "Não concluído" e "drop".
+  /// Etiqueta pequena e arredondada usada para "Não concluído", "drop",
+  /// equipamento e modo da série.
   Widget _buildTag(String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

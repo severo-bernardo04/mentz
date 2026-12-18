@@ -123,11 +123,13 @@ class TrainingHistoryService extends ChangeNotifier {
 
   /// Séries do último treino em que o exercício [exerciseId] foi feito, para
   /// servir de referência de carga e repetições. Ignora a sessão
-  /// [excludeSessionId] (a que está sendo completada). Retorna lista vazia
-  /// se o exercício nunca foi feito.
+  /// [excludeSessionId] (a que está sendo completada) e, com [matches], os
+  /// treinos que não servem de comparação (ex: outro equipamento). Retorna
+  /// lista vazia se o exercício nunca foi feito.
   List<ExecutedSet> previousSetsFor(
     String? exerciseId, {
     String? excludeSessionId,
+    bool Function(ExecutedExercise exercise)? matches,
   }) {
     if (exerciseId == null) return const [];
 
@@ -136,6 +138,7 @@ class TrainingHistoryService extends ChangeNotifier {
 
       for (final exercise in session.executedExercises) {
         if (exercise.exerciseId != exerciseId) continue;
+        if (matches != null && !matches(exercise)) continue;
         if (exercise.sets.any((s) => s.reps > 0)) return exercise.sets;
       }
     }

@@ -100,6 +100,13 @@ class ExerciseDetailPage extends StatelessWidget {
                           label: exercise.equipment!,
                           icon: Icons.hardware_outlined,
                         ),
+                      if (exercise.allowsLateralityChoice)
+                        StatusChip(
+                          label: exercise.lateralities
+                              .map((mode) => mode.label)
+                              .join(' ou '),
+                          icon: Icons.compare_arrows_rounded,
+                        ),
                     ],
                   ),
                 ],

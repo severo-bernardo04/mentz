@@ -74,6 +74,14 @@ class ExecutedExerciseCard extends StatelessWidget {
                           color: cs.onSurfaceVariant,
                         ),
                       ),
+                    // Equipamento do dia, quando o exercício aceita mais de um
+                    if (exercise.equipment != null) ...[
+                      const SizedBox(height: 4),
+                      StatusChip(
+                        label: exercise.equipment!.name,
+                        icon: Icons.hardware_outlined,
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -168,6 +176,10 @@ class _ExecutedSetRow extends StatelessWidget {
               if (set.isDropSet) ...[
                 const SizedBox(width: 4),
                 const _SetTag(dropSetLabel, dropSetColor),
+              ],
+              if (set.laterality != null) ...[
+                const SizedBox(width: 4),
+                _SetTag(set.laterality!.label, cs.primary),
               ],
               const Spacer(),
               Icon(
