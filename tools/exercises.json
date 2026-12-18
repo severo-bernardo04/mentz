@@ -7,7 +7,8 @@
     "primaryMuscle": "Quadríceps",
     "highActivationMuscles": ["Glúteo máximo", "Adutores"],
     "secondaryMuscles": ["Isquiotibiais", "Lombar (eretores da espinha)", "Core"],
-    "equipment": "Barra e rack"
+    "equipment": "Barra e rack",
+    "instructions": "Com a barra apoiada no trapézio e os pés na largura dos ombros, desça flexionando joelhos e quadril ao mesmo tempo, mantendo o tronco firme e os joelhos alinhados com a ponta dos pés. Desça até pelo menos as coxas ficarem paralelas ao chão e suba empurrando o chão com o pé inteiro."
   },
   {
     "id": "leg-press",
@@ -17,7 +18,8 @@
     "primaryMuscle": "Quadríceps",
     "highActivationMuscles": ["Glúteo máximo"],
     "secondaryMuscles": ["Adutores", "Isquiotibiais"],
-    "equipment": "Máquina de leg press"
+    "equipment": "Máquina de leg press",
+    "instructions": "Sentado com as costas e o quadril apoiados no encosto, posicione os pés na plataforma na largura dos ombros. Destrave, desça a plataforma flexionando os joelhos até perto do peito sem tirar o quadril do banco e empurre de volta sem travar os joelhos no final."
   },
   {
     "id": "leg-extensions",
@@ -27,7 +29,8 @@
     "primaryMuscle": "Quadríceps (reto femoral)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Cadeira extensora"
+    "equipment": "Cadeira extensora",
+    "instructions": "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina e o rolo apoiado logo acima do tornozelo. Estenda as pernas até quase travar os joelhos, segure um instante no topo e desça de forma controlada."
   },
   {
     "id": "seated-leg-curls",
@@ -37,7 +40,8 @@
     "primaryMuscle": "Isquiotibiais",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Panturrilha (gastrocnêmio)"],
-    "equipment": "Cadeira flexora"
+    "equipment": "Cadeira flexora",
+    "instructions": "Sentado com o joelho alinhado ao eixo da máquina, prenda as coxas com o apoio superior e posicione o rolo atrás do tornozelo. Flexione os joelhos puxando o rolo para baixo e para trás o máximo possível e volte devagar até as pernas quase estendidas."
   },
   {
     "id": "deadlifts",
@@ -47,7 +51,8 @@
     "primaryMuscle": "Lombar (eretores da espinha)",
     "highActivationMuscles": ["Quadríceps", "Glúteo máximo", "Isquiotibiais"],
     "secondaryMuscles": ["Trapézio superior", "Grande dorsal", "Flexores do antebraço", "Core"],
-    "equipment": "Barra"
+    "equipment": "Barra",
+    "instructions": "Com a barra sobre o meio dos pés, segure-a por fora das pernas, abaixe o quadril e deixe as costas neutras e o peito alto. Tire a barra do chão empurrando o chão com as pernas e estendendo o quadril ao mesmo tempo, mantendo a barra colada ao corpo até ficar em pé. Desça pelo mesmo caminho."
   },
   {
     "id": "stiff",
@@ -57,7 +62,8 @@
     "primaryMuscle": "Isquiotibiais",
     "highActivationMuscles": ["Glúteo máximo", "Lombar (eretores da espinha)"],
     "secondaryMuscles": ["Trapézio superior", "Flexores do antebraço"],
-    "equipment": "Barra"
+    "equipment": "Barra",
+    "instructions": "Em pé com a barra na frente das coxas e os joelhos quase estendidos, desça a barra rente às pernas inclinando o tronco à frente e mantendo a coluna neutra. Desça até sentir o alongamento máximo do posterior de coxa e suba contraindo glúteos e posteriores."
   },
   {
     "id": "romanian-deadlifts",
@@ -67,7 +73,8 @@
     "primaryMuscle": "Isquiotibiais",
     "highActivationMuscles": ["Glúteo máximo"],
     "secondaryMuscles": ["Lombar (eretores da espinha)", "Trapézio superior", "Flexores do antebraço"],
-    "equipment": "Barra"
+    "equipment": "Barra",
+    "instructions": "Em pé com a barra na frente das coxas e os joelhos levemente flexionados, empurre o quadril para trás enquanto a barra desce rente às pernas, com a coluna neutra. Desça até a altura das canelas ou até onde o quadril permitir sem arredondar as costas e volte estendendo o quadril."
   },
   {
     "id": "hip-thrusts",
@@ -77,7 +84,8 @@
     "primaryMuscle": "Glúteo máximo",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Lombar (eretores da espinha)", "Isquiotibiais", "Quadríceps"],
-    "equipment": "Barra e banco"
+    "equipment": "Barra e banco",
+    "instructions": "Com a parte alta das costas apoiada num banco, a barra sobre o quadril e os pés firmes no chão, estenda o quadril até o tronco e as coxas ficarem alinhados. Contraia os glúteos no topo e desça de forma controlada."
   },
   {
     "id": "hip-abductions",
@@ -87,7 +95,8 @@
     "primaryMuscle": "Glúteo médio",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Cadeira abdutora"
+    "equipment": "Cadeira abdutora",
+    "instructions": "Sentado na cadeira abdutora, com as costas apoiadas e as almofadas do lado de fora dos joelhos, afaste as pernas o máximo possível e volte devagar sem deixar as placas baterem."
   },
   {
     "id": "hip-adductions",
@@ -97,7 +106,8 @@
     "primaryMuscle": "Adutores",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Cadeira adutora"
+    "equipment": "Cadeira adutora",
+    "instructions": "Sentado na cadeira adutora, com as costas apoiadas e as almofadas do lado de dentro dos joelhos, comece com as pernas abertas e aproxime-as até as almofadas se encontrarem. Volte devagar até o alongamento."
   },
   {
     "id": "standing-calf-raises",
@@ -107,7 +117,8 @@
     "primaryMuscle": "Panturrilha (gastrocnêmio)",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Sóleo"],
-    "equipment": "Máquina de panturrilha em pé"
+    "equipment": "Máquina de panturrilha em pé",
+    "instructions": "Em pé na máquina, com os ombros sob os apoios e a ponta dos pés no degrau, deixe os calcanhares descerem até o alongamento máximo com os joelhos estendidos. Suba na ponta dos pés o mais alto possível e segure um instante antes de descer."
   },
   {
     "id": "traditional-bench-press",
@@ -117,7 +128,8 @@
     "primaryMuscle": "Peitoral maior",
     "highActivationMuscles": ["Tríceps", "Deltoide anterior"],
     "secondaryMuscles": ["Serrátil anterior"],
-    "equipment": "Barra e banco reto"
+    "equipment": "Barra e banco reto",
+    "instructions": "Deitado no banco reto com os pés firmes no chão e as escápulas encaixadas para trás, segure a barra um pouco mais aberta que os ombros. Desça a barra controladamente até tocar a parte baixa do peito e empurre de volta até os braços estenderem."
   },
   {
     "id": "30-incline-dumbbell-bench-press",
@@ -127,7 +139,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": ["Deltoide anterior"],
     "secondaryMuscles": ["Tríceps"],
-    "equipment": "Halteres e banco inclinado a 30°"
+    "equipment": "Halteres e banco inclinado a 30°",
+    "instructions": "No banco inclinado a 30°, com um halter em cada mão na altura do peito e as escápulas encaixadas, empurre os halteres para cima até os braços estenderem sobre os ombros. Desça devagar até os halteres ficarem ao lado da parte alta do peito."
   },
   {
     "id": "smith-30-incline-press",
@@ -137,7 +150,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": ["Deltoide anterior"],
     "secondaryMuscles": ["Tríceps"],
-    "equipment": "Smith e banco inclinado a 30°"
+    "equipment": "Smith e banco inclinado a 30°",
+    "instructions": "Com o banco a 30° posicionado no Smith de forma que a barra desça na parte alta do peito, segure a barra um pouco mais aberta que os ombros. Destrave, desça até perto do peito e empurre de volta até os braços estenderem."
   },
   {
     "id": "30-incline-dumbbell-flies",
@@ -147,7 +161,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Deltoide anterior"],
-    "equipment": "Halteres e banco inclinado a 30°"
+    "equipment": "Halteres e banco inclinado a 30°",
+    "instructions": "No banco inclinado a 30°, com os halteres acima do peito e os cotovelos levemente flexionados, abra os braços em arco até sentir o alongamento do peitoral. Feche os braços pelo mesmo arco, como se abraçasse algo, sem mudar o ângulo dos cotovelos."
   },
   {
     "id": "incline-crossover-flies-high-bench",
@@ -157,7 +172,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Deltoide anterior"],
-    "equipment": "Polias e banco inclinado"
+    "equipment": "Polias e banco inclinado",
+    "instructions": "Com um banco inclinado alto posicionado entre as duas polias baixas, segure um pegador em cada mão com os braços abertos e os cotovelos levemente flexionados. Leve as mãos para cima e para o centro, à frente da parte alta do peito, e volte devagar abrindo os braços."
   },
   {
     "id": "pec-deck",
@@ -167,7 +183,8 @@
     "primaryMuscle": "Peitoral maior",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Deltoide anterior"],
-    "equipment": "Máquina voador"
+    "equipment": "Máquina voador",
+    "instructions": "Sentado com as costas apoiadas e o banco ajustado para os braços ficarem na altura do peito, segure os pegadores (ou apoie os antebraços). Feche os braços à frente do corpo contraindo o peitoral e volte devagar até sentir o alongamento."
   },
   {
     "id": "leaned-pec-deck",
@@ -177,7 +194,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Deltoide anterior"],
-    "equipment": "Máquina voador, tronco inclinado para frente"
+    "equipment": "Máquina voador, tronco inclinado para frente",
+    "instructions": "No voador, incline o tronco para frente, afastado do encosto, para que os braços fechem num ângulo mais alto em relação ao tronco e a ênfase vá para a parte superior do peitoral. Feche os braços contraindo o peito e volte devagar até o alongamento."
   },
   {
     "id": "dips",
@@ -187,7 +205,8 @@
     "primaryMuscle": "Tríceps",
     "highActivationMuscles": ["Peitoral maior", "Deltoide anterior"],
     "secondaryMuscles": ["Core"],
-    "equipment": "Barras paralelas e cinto de carga"
+    "equipment": "Barras paralelas e cinto de carga",
+    "instructions": "Nas barras paralelas, com a carga presa no cinto, mantenha o tronco o mais vertical possível e os cotovelos próximos ao corpo para focar o tríceps. Desça até os cotovelos formarem cerca de 90° e empurre até estender os braços."
   },
   {
     "id": "close-grip-bench-press",
@@ -197,7 +216,8 @@
     "primaryMuscle": "Tríceps",
     "highActivationMuscles": ["Peitoral maior", "Deltoide anterior"],
     "secondaryMuscles": [],
-    "equipment": "Barra e banco reto"
+    "equipment": "Barra e banco reto",
+    "instructions": "Deitado no banco reto, segure a barra com as mãos na largura dos ombros ou um pouco mais fechadas. Desça a barra até a parte baixa do peito mantendo os cotovelos próximos ao corpo e empurre até estender os braços."
   },
   {
     "id": "close-grip-chest-press",
@@ -207,7 +227,8 @@
     "primaryMuscle": "Peitoral superior",
     "highActivationMuscles": ["Tríceps", "Deltoide anterior"],
     "secondaryMuscles": [],
-    "equipment": "Máquina de supino articulada com anilhas (movimento em arco para cima)"
+    "equipment": "Máquina de supino articulada com anilhas (movimento em arco para cima)",
+    "instructions": "Na máquina de supino articulada com anilhas presas à frente, sentado e com as escápulas encaixadas, segure os pegadores com as mãos próximas. Empurre em arco para cima e para a frente até estender os braços, com foco no peitoral superior, e volte devagar."
   },
   {
     "id": "cross-bench-dumbbell-pullover",
@@ -217,7 +238,8 @@
     "primaryMuscle": "Peitoral maior",
     "highActivationMuscles": ["Grande dorsal", "Tríceps (cabeça longa)"],
     "secondaryMuscles": ["Serrátil anterior", "Redondo maior"],
-    "equipment": "Halter e banco atravessado sob as costas"
+    "equipment": "Halter e banco atravessado sob as costas",
+    "instructions": "Deite com a parte alta das costas atravessada sobre um banco reto, quadril abaixo da linha do banco e pés firmes no chão. Segure um halter com as duas mãos acima do peito e, com os cotovelos levemente flexionados, leve-o em arco para trás da cabeça até sentir o alongamento de peito e costas, voltando pelo mesmo arco."
   },
   {
     "id": "standing-cable-pullover",
@@ -227,7 +249,8 @@
     "primaryMuscle": "Grande dorsal",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Redondo maior", "Tríceps (cabeça longa)", "Peitoral maior", "Core"],
-    "equipment": "Polia alta"
+    "equipment": "Polia alta",
+    "instructions": "Em pé de frente para a polia alta, com o tronco levemente inclinado à frente, segure a barra com os braços quase estendidos acima da cabeça. Puxe a barra em arco até a altura das coxas sem dobrar os cotovelos e volte devagar até sentir o alongamento do dorsal."
   },
   {
     "id": "mentzer-pull-down",
@@ -237,7 +260,8 @@
     "primaryMuscle": "Grande dorsal",
     "highActivationMuscles": ["Bíceps"],
     "secondaryMuscles": ["Redondo maior", "Romboides", "Trapézio inferior", "Peitoral maior"],
-    "equipment": "Polia alta, pegada supinada fechada"
+    "equipment": "Polia alta, pegada supinada fechada",
+    "instructions": "Na polia alta, segure a barra com pegada supinada (palmas para você) e mãos próximas. Puxe a barra até a parte de cima do peito levando os cotovelos para baixo e para trás, com o peito estufado, e volte até os braços ficarem estendidos, alongando o dorsal."
   },
   {
     "id": "weighted-pull-ups",
@@ -247,7 +271,8 @@
     "primaryMuscle": "Grande dorsal",
     "highActivationMuscles": ["Bíceps"],
     "secondaryMuscles": ["Trapézio inferior", "Redondo maior", "Romboides", "Braquiorradial", "Core"],
-    "equipment": "Barra fixa com pegada aberta pronada e cinto de carga"
+    "equipment": "Barra fixa com pegada aberta pronada e cinto de carga",
+    "instructions": "Com a carga presa no cinto, pendure-se na barra com pegada pronada e aberta, mais larga que os ombros. Puxe o corpo até o queixo passar da barra levando os cotovelos para baixo e para os lados, e desça de forma controlada até os braços ficarem estendidos."
   },
   {
     "id": "wide-grip-row",
@@ -257,7 +282,8 @@
     "primaryMuscle": "Romboides",
     "highActivationMuscles": ["Trapézio médio", "Deltoide posterior"],
     "secondaryMuscles": ["Trapézio inferior", "Grande dorsal", "Bíceps", "Braquiorradial"],
-    "equipment": "Remada cavalinho; depois halter (serrote), sempre com pegada aberta"
+    "equipment": "Remada cavalinho; depois halter (serrote), sempre com pegada aberta",
+    "instructions": "Com o tronco inclinado à frente e a coluna neutra, puxe a carga em direção à parte alta do abdômen com os cotovelos abertos, afastados do corpo, aproximando as escápulas no final. Começou na remada cavalinho e depois passou a ser feita com halter (serrote), mantendo a mesma pegada aberta."
   },
   {
     "id": "unilateral-low-row-cable",
@@ -267,7 +293,8 @@
     "primaryMuscle": "Grande dorsal",
     "highActivationMuscles": ["Romboides", "Trapézio médio"],
     "secondaryMuscles": ["Deltoide posterior", "Bíceps"],
-    "equipment": "Polia baixa"
+    "equipment": "Polia baixa",
+    "instructions": "Sentado de frente para a polia baixa, segure o pegador com uma mão e deixe o braço estendido à frente. Puxe o pegador até a lateral do abdômen levando o cotovelo para trás rente ao corpo, sem girar o tronco, e volte alongando as costas. Repita com o outro braço."
   },
   {
     "id": "barbell-bent-over-row",
@@ -277,7 +304,8 @@
     "primaryMuscle": "Grande dorsal",
     "highActivationMuscles": ["Trapézio médio", "Romboides", "Lombar (eretores da espinha)", "Deltoide posterior"],
     "secondaryMuscles": ["Trapézio inferior", "Bíceps", "Isquiotibiais"],
-    "equipment": "Barra"
+    "equipment": "Barra",
+    "instructions": "Em pé, com os joelhos levemente flexionados e o tronco inclinado à frente com a coluna neutra, segure a barra com os braços estendidos. Puxe a barra até a parte baixa do abdômen levando os cotovelos para trás e aproximando as escápulas, e desça de forma controlada."
   },
   {
     "id": "kelso-shrugs",
@@ -286,7 +314,9 @@
     "muscle": "Trapézio",
     "primaryMuscle": "Trapézio médio",
     "highActivationMuscles": ["Romboides"],
-    "secondaryMuscles": ["Trapézio inferior", "Trapézio superior"]
+    "secondaryMuscles": ["Trapézio inferior", "Trapézio superior"],
+    "equipment": "Banco inclinado e halteres",
+    "instructions": "Com o peito apoiado num banco inclinado e os braços estendidos segurando a carga, aproxime as escápulas uma da outra sem dobrar os cotovelos. Segure um instante com as escápulas juntas e volte devagar, deixando as escápulas se afastarem."
   },
   {
     "id": "military-press",
@@ -296,7 +326,8 @@
     "primaryMuscle": "Deltoide anterior",
     "highActivationMuscles": ["Deltoide lateral", "Tríceps", "Trapézio superior"],
     "secondaryMuscles": ["Peitoral superior", "Serrátil anterior", "Core"],
-    "equipment": "Barra"
+    "equipment": "Barra",
+    "instructions": "Em pé, com a barra apoiada na parte alta do peito e as mãos um pouco mais abertas que os ombros, contraia glúteos e abdômen. Empurre a barra para cima até os braços estenderem sobre a cabeça, passando a cabeça para frente quando a barra passar, e desça até o peito."
   },
   {
     "id": "lateral-raises",
@@ -306,7 +337,8 @@
     "primaryMuscle": "Deltoide lateral",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Trapézio superior", "Deltoide anterior"],
-    "equipment": "Halteres"
+    "equipment": "Halteres",
+    "instructions": "Em pé, com um halter em cada mão ao lado do corpo e os cotovelos levemente flexionados, eleve os braços para os lados até a altura dos ombros. Desça devagar sem deixar os halteres encostarem no corpo."
   },
   {
     "id": "machine-lateral-raises",
@@ -316,7 +348,8 @@
     "primaryMuscle": "Deltoide lateral",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Trapézio superior"],
-    "equipment": "Máquina de elevação lateral"
+    "equipment": "Máquina de elevação lateral",
+    "instructions": "Sentado na máquina com os ombros alinhados ao eixo e os braços apoiados nos rolos, eleve os braços para os lados até a altura dos ombros e desça devagar."
   },
   {
     "id": "cable-lateral-raises",
@@ -326,7 +359,8 @@
     "primaryMuscle": "Deltoide lateral",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Trapézio superior"],
-    "equipment": "Polia baixa"
+    "equipment": "Polia baixa",
+    "instructions": "De lado para a polia baixa, segure o pegador com a mão mais distante, cruzando à frente do corpo. Eleve o braço para o lado até a altura do ombro e desça devagar. Repita com o outro braço."
   },
   {
     "id": "cable-lateral-raises-hand-height",
@@ -336,7 +370,8 @@
     "primaryMuscle": "Deltoide lateral",
     "highActivationMuscles": [],
     "secondaryMuscles": ["Trapézio superior"],
-    "equipment": "Polia regulada na altura da mão"
+    "equipment": "Polia regulada na altura da mão",
+    "instructions": "Com a polia regulada na altura da mão (braço estendido ao lado do corpo), segure o pegador com a mão mais distante. Eleve o braço para o lado até a altura do ombro, com o cabo mantendo tensão desde o início, e desça devagar. Repita com o outro braço."
   },
   {
     "id": "complete-lateral-raises",
@@ -346,7 +381,8 @@
     "primaryMuscle": "Deltoide lateral",
     "highActivationMuscles": ["Trapézio superior", "Serrátil anterior"],
     "secondaryMuscles": ["Deltoide anterior"],
-    "equipment": "Halteres"
+    "equipment": "Halteres",
+    "instructions": "Em pé, com um halter em cada mão ao lado do corpo, eleve os braços para os lados passando da altura dos ombros até bem acima da cabeça, deixando as escápulas girarem para cima. Desça devagar pelo mesmo caminho."
   },
   {
     "id": "complete-frontal-raises-straight-barbell-underhand-grip",
@@ -356,7 +392,8 @@
     "primaryMuscle": "Deltoide anterior",
     "highActivationMuscles": ["Peitoral superior"],
     "secondaryMuscles": ["Trapézio superior", "Serrátil anterior"],
-    "equipment": "Barra reta, pegada supinada"
+    "equipment": "Barra reta, pegada supinada",
+    "instructions": "Em pé, segure uma barra reta com pegada supinada (palmas para frente) na largura dos ombros. Eleve a barra à frente do corpo, com os braços quase estendidos, passando da altura dos ombros até bem acima da cabeça, e desça devagar."
   },
   {
     "id": "reverse-flies",
@@ -365,7 +402,9 @@
     "muscle": "Ombros",
     "primaryMuscle": "Deltoide posterior",
     "highActivationMuscles": ["Trapézio médio"],
-    "secondaryMuscles": ["Romboides"]
+    "secondaryMuscles": ["Romboides"],
+    "equipment": "Máquina voador invertido ou halteres",
+    "instructions": "Com o tronco apoiado ou inclinado à frente e os braços estendidos à frente do corpo, abra os braços para os lados e para trás até ficarem alinhados com os ombros, com os cotovelos levemente flexionados. Volte devagar."
   },
   {
     "id": "straight-barbell-biceps-curls",
@@ -375,7 +414,8 @@
     "primaryMuscle": "Bíceps",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial", "Deltoide anterior"],
-    "equipment": "Barra reta"
+    "equipment": "Barra reta",
+    "instructions": "Em pé, segure a barra reta com pegada supinada na largura dos ombros e os cotovelos ao lado do corpo. Flexione os cotovelos levando a barra até a altura dos ombros sem balançar o tronco e desça até os braços estenderem."
   },
   {
     "id": "cable-biceps-curls-rotating-bar",
@@ -385,7 +425,8 @@
     "primaryMuscle": "Bíceps",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial"],
-    "equipment": "Polia baixa e barra rotativa"
+    "equipment": "Polia baixa e barra rotativa",
+    "instructions": "De frente para a polia baixa, segure a barra giratória com pegada supinada e os cotovelos ao lado do corpo. Flexione os cotovelos até a barra chegar perto dos ombros e desça devagar até os braços estenderem."
   },
   {
     "id": "cable-stretched-biceps-curls",
@@ -395,7 +436,8 @@
     "primaryMuscle": "Bíceps (cabeça longa)",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial"],
-    "equipment": "Polia baixa"
+    "equipment": "Polia baixa",
+    "instructions": "De costas para a polia baixa, segure o pegador com o braço estendido e levemente atrás do corpo, alongando o bíceps. Flexione o cotovelo mantendo o braço parado atrás do tronco e volte devagar até o alongamento. Pode ser feito com um braço de cada vez."
   },
   {
     "id": "inclined-bench-biceps-curls",
@@ -405,7 +447,8 @@
     "primaryMuscle": "Bíceps (cabeça longa)",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial"],
-    "equipment": "Halteres e banco inclinado"
+    "equipment": "Halteres e banco inclinado",
+    "instructions": "Sentado num banco inclinado com as costas apoiadas, deixe os braços pendurados com um halter em cada mão, palmas para frente. Flexione os cotovelos sem levar os braços para frente e desça até estender, sentindo o alongamento do bíceps."
   },
   {
     "id": "spider-curls",
@@ -415,7 +458,8 @@
     "primaryMuscle": "Bíceps (cabeça curta)",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial"],
-    "equipment": "Banco inclinado"
+    "equipment": "Banco inclinado",
+    "instructions": "Deitado de bruços num banco inclinado, com o peito apoiado e os braços pendurados na vertical, segure a carga com pegada supinada. Flexione os cotovelos sem mover os braços e desça devagar até estender."
   },
   {
     "id": "scott-biceps-curls-open-angle-dumbbell",
@@ -425,7 +469,8 @@
     "primaryMuscle": "Bíceps (cabeça curta)",
     "highActivationMuscles": ["Braquial"],
     "secondaryMuscles": ["Braquiorradial"],
-    "equipment": "Halter e banco Scott"
+    "equipment": "Halter e banco Scott",
+    "instructions": "No banco Scott regulado com ângulo mais aberto, apoie a parte de trás do braço no estofado e segure o halter com pegada supinada. Flexione o cotovelo até perto do ombro e desça devagar até quase estender o braço."
   },
   {
     "id": "close-angle-hammer-curls-dumbbells",
@@ -435,7 +480,8 @@
     "primaryMuscle": "Braquial",
     "highActivationMuscles": ["Braquiorradial"],
     "secondaryMuscles": ["Bíceps"],
-    "equipment": "Halteres"
+    "equipment": "Halteres",
+    "instructions": "Em pé, com um halter em cada mão e as palmas viradas uma para a outra (pegada neutra), mantenha os cotovelos fechados junto ao corpo. Flexione os cotovelos até os halteres chegarem perto dos ombros e desça devagar."
   },
   {
     "id": "triceps-press-down-v-bar",
@@ -445,7 +491,8 @@
     "primaryMuscle": "Tríceps (cabeça lateral)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia alta e barra V"
+    "equipment": "Polia alta e barra V",
+    "instructions": "De frente para a polia alta, segure a barra V com os cotovelos colados ao lado do corpo. Estenda os cotovelos empurrando a barra para baixo até os braços ficarem retos e volte devagar até cerca de 90°, sem mover os ombros."
   },
   {
     "id": "triceps-press-down-rope",
@@ -455,7 +502,8 @@
     "primaryMuscle": "Tríceps (cabeça lateral)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia alta e corda"
+    "equipment": "Polia alta e corda",
+    "instructions": "De frente para a polia alta, segure a corda com os cotovelos colados ao lado do corpo. Empurre para baixo estendendo os cotovelos e afastando as pontas da corda no final, e volte devagar sem mover os ombros."
   },
   {
     "id": "skull-crushers-cable",
@@ -465,7 +513,8 @@
     "primaryMuscle": "Tríceps (cabeça longa)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia e banco reto"
+    "equipment": "Polia e banco reto",
+    "instructions": "Deitado num banco reto de costas para a polia, segure a barra com os braços apontados para cima. Flexione apenas os cotovelos, levando a barra em direção à testa ou para trás da cabeça, e estenda de volta sem mover os ombros."
   },
   {
     "id": "french-press-cable",
@@ -475,7 +524,8 @@
     "primaryMuscle": "Tríceps (cabeça longa)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia"
+    "equipment": "Polia",
+    "instructions": "De costas para a polia, com os braços acima da cabeça e os cotovelos apontados para frente, segure a barra ou a corda atrás da cabeça. Estenda os cotovelos levando as mãos para cima e para frente e volte devagar até o alongamento do tríceps."
   },
   {
     "id": "single-arm-cable-french-press",
@@ -485,7 +535,8 @@
     "primaryMuscle": "Tríceps (cabeça longa)",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia"
+    "equipment": "Polia",
+    "instructions": "De costas para a polia, segure o pegador com uma mão, com o braço acima da cabeça e o cotovelo apontado para frente. Estenda o cotovelo até o braço ficar reto e volte devagar até o alongamento. Repita com o outro braço."
   },
   {
     "id": "forearms-curls",
@@ -494,7 +545,8 @@
     "muscle": "Antebraço",
     "primaryMuscle": "Flexores do antebraço",
     "highActivationMuscles": [],
-    "secondaryMuscles": []
+    "secondaryMuscles": [],
+    "instructions": "Com os antebraços apoiados e as mãos para fora do apoio, segure a carga com as palmas para cima. Deixe o punho descer até o alongamento e flexione o punho trazendo a carga para cima, sem mover os antebraços."
   },
   {
     "id": "forearms-press-downs",
@@ -504,6 +556,7 @@
     "primaryMuscle": "Flexores do antebraço",
     "highActivationMuscles": [],
     "secondaryMuscles": [],
-    "equipment": "Polia alta e barra reta giratória"
+    "equipment": "Polia alta e barra reta giratória",
+    "instructions": "Na polia alta com a barra reta giratória, segure a barra com os cotovelos fixos e os antebraços parados. Faça uma flexão de punho \"enrolando\" o punho para baixo e volte devagar. Pode ser feito com os dois braços ou com um de cada vez."
   }
 ]

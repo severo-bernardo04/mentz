@@ -102,6 +102,11 @@ void main() {
     expect(exercises, hasLength(51));
     expect(exercises.map((e) => e.id).toSet(), hasLength(51));
     expect(exercises.every((e) => e.name.isNotEmpty), isTrue);
+    // Todo exercício explica como é executado (cartão da tela de detalhe)
+    expect(
+      exercises.where((e) => e.instructions?.trim().isNotEmpty != true),
+      isEmpty,
+    );
 
     // Todo músculo cadastrado cai num grupamento que aparece no boneco
     final known = MuscleAnalysisService.knownGroups.toSet();
