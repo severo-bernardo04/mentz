@@ -108,6 +108,14 @@ void main() {
       isEmpty,
     );
 
+    // Todo exercício informa o modo habitual; só alguns deixam escolher
+    expect(exercises.where((e) => e.usualLaterality == null), isEmpty);
+    expect(exercises.where((e) => e.allowsLateralityChoice), hasLength(12));
+    expect(
+      exercises.where((e) => e.allowsEquipmentChoice).map((e) => e.id),
+      ['wide-grip-row'],
+    );
+
     // Todo músculo cadastrado cai num grupamento que aparece no boneco
     final known = MuscleAnalysisService.knownGroups.toSet();
     for (final exercise in exercises) {

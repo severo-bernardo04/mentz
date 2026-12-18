@@ -21,6 +21,9 @@ const BATCH_LIMIT = 500;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const REQUIRED_TEXT_FIELDS = ['name', 'nameEn', 'muscle', 'primaryMuscle'];
 const LIST_FIELDS = ['highActivationMuscles', 'secondaryMuscles'];
+// Modos de execução aceitos (enum Laterality do app); o primeiro da lista de
+// cada exercício é o habitual
+const LATERALITIES = ['bilateral', 'unilateral'];
 
 /** Interrompe a importação se a lista tiver algum exercício inválido. */
 function validateCatalog(catalog) {
@@ -53,6 +56,38 @@ function validateCatalog(catalog) {
       const value = exercise[field];
       if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
         throw new Error(`Campo "${field}" deve ser uma lista de textos em "${label}".`);
+      }
+    }
+
+    const modes = exercise.lateralities;
+    if (
+      !Array.isArray(modes) ||
+      modes.length === 0 ||
+      new Set(modes).size !== modes.length ||
+      modes.some((mode) => !LATERALITIES.includes(mode))
+    ) {
+      throw new Error(
+        `Campo "lateralities" de "${label}" deve ter bilateral, unilateral ou os dois, sem repetir.`,
+      );
+    }
+
+    // Equipamentos são opcionais: só entram quando há mais de um para escolher
+    const variants = exercise.equipmentVariants;
+    if (variants !== undefined) {
+      const isValid = (variant) =>
+        typeof variant?.id === 'string' &&
+        ID_PATTERN.test(variant.id) &&
+        typeof variant.name === 'string' &&
+        variant.name.trim() !== '';
+      if (
+        !Array.isArray(variants) ||
+        variants.length < 2 ||
+        !variants.every(isValid) ||
+        new Set(variants.map((variant) => variant.id)).size !== variants.length
+      ) {
+        throw new Error(
+          `Campo "equipmentVariants" de "${label}" deve ter ao menos dois equipamentos, com id e name, sem repetir.`,
+        );
       }
     }
 

@@ -148,6 +148,51 @@ class PlannedSet {
 
 /// Exercício do catálogo: guarda apenas os dados fixos do exercício.
 /// O que varia de treino para treino fica em [WorkoutExercise].
+/// Modo de execução: um lado por vez ou os dois juntos. A carga anotada costuma
+/// mudar muito de um modo para o outro, por isso eles não são comparáveis.
+enum Laterality {
+  bilateral('Bilateral'),
+  unilateral('Unilateral');
+
+  final String label;
+  const Laterality(this.label);
+
+  /// Inicial usada onde há pouco espaço (ex: tabela de séries): B ou U.
+  String get shortLabel => label[0];
+
+  /// O outro modo.
+  Laterality get opposite => this == bilateral ? unilateral : bilateral;
+
+  /// Lê o valor salvo no Firestore; null se estiver ausente ou desconhecido.
+  static Laterality? tryParse(Object? value) {
+    for (final mode in values) {
+      if (mode.name == value) return mode;
+    }
+    return null;
+  }
+}
+
+/// Equipamento em que um exercício pode ser feito (ex: remada cavalinho ou
+/// serrote). Cargas de equipamentos diferentes não são comparáveis.
+class EquipmentVariant {
+  /// Identificador fixo, usado para comparar; o nome pode mudar.
+  final String id;
+  final String name;
+
+  const EquipmentVariant({required this.id, required this.name});
+
+  Map<String, dynamic> toMap() => {'id': id, 'name': name};
+
+  /// Lê o valor salvo no Firestore; null se estiver ausente ou incompleto.
+  static EquipmentVariant? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final id = value['id'];
+    final name = value['name'];
+    if (id is! String || id.isEmpty || name is! String) return null;
+    return EquipmentVariant(id: id, name: name);
+  }
+}
+
 class Exercise {
   /// Identificador fixo no catálogo, usado para referenciar o exercício.
   String? id;
@@ -160,6 +205,14 @@ class Exercise {
   String? equipment;
   String? instructions;
 
+  /// Modos em que o exercício pode ser feito; o primeiro é o habitual. Fica
+  /// vazio em exercícios cadastrados antes deste campo existir.
+  List<Laterality> lateralities;
+
+  /// Equipamentos em que o exercício pode ser feito; o primeiro é o habitual.
+  /// Só é preenchido quando há mais de um.
+  List<EquipmentVariant> equipmentVariants;
+
   Exercise({
     this.id,
     required this.name,
@@ -170,7 +223,23 @@ class Exercise {
     this.secondaryMuscles = const [],
     this.equipment,
     this.instructions,
+    this.lateralities = const [],
+    this.equipmentVariants = const [],
   });
+
+  /// Modo assumido quando a série não informa o seu.
+  Laterality? get usualLaterality =>
+      lateralities.isEmpty ? null : lateralities.first;
+
+  /// O exercício aceita os dois modos, então a série pode escolher um deles.
+  bool get allowsLateralityChoice => lateralities.length > 1;
+
+  /// Equipamento assumido quando o treino não informa o seu.
+  EquipmentVariant? get usualEquipment =>
+      equipmentVariants.isEmpty ? null : equipmentVariants.first;
+
+  /// O exercício aceita mais de um equipamento.
+  bool get allowsEquipmentChoice => equipmentVariants.length > 1;
 
   String get displayPrimaryMuscle =>
       primaryMuscle ?? (muscle.isNotEmpty ? muscle : 'Geral');
@@ -185,6 +254,8 @@ class Exercise {
     List<String>? secondaryMuscles,
     String? equipment,
     String? instructions,
+    List<Laterality>? lateralities,
+    List<EquipmentVariant>? equipmentVariants,
   }) {
     return Exercise(
       id: id ?? this.id,
@@ -197,6 +268,8 @@ class Exercise {
       secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
       equipment: equipment ?? this.equipment,
       instructions: instructions ?? this.instructions,
+      lateralities: lateralities ?? this.lateralities,
+      equipmentVariants: equipmentVariants ?? this.equipmentVariants,
     );
   }
 
@@ -210,6 +283,9 @@ class Exercise {
     'secondaryMuscles': secondaryMuscles,
     'equipment': equipment,
     'instructions': instructions,
+    'lateralities': lateralities.map((mode) => mode.name).toList(),
+    if (equipmentVariants.isNotEmpty)
+      'equipmentVariants': equipmentVariants.map((v) => v.toMap()).toList(),
   };
 
   /// [id] é o identificador do documento no Firestore.
@@ -230,6 +306,16 @@ class Exercise {
           const [],
       equipment: map['equipment'] as String?,
       instructions: map['instructions'] as String?,
+      lateralities: (map['lateralities'] as List?)
+          ?.map(Laterality.tryParse)
+          .whereType<Laterality>()
+          .toList() ??
+          const [],
+      equipmentVariants: (map['equipmentVariants'] as List?)
+          ?.map(EquipmentVariant.tryParse)
+          .whereType<EquipmentVariant>()
+          .toList() ??
+          const [],
     );
   }
 }
@@ -488,6 +574,10 @@ class ExecutedSet {
   /// será definido.
   final bool bodyWeight;
 
+  /// Modo em que a série foi feita. É null quando não foi informado: vale o
+  /// modo habitual do exercício ([Exercise.usualLaterality]).
+  final Laterality? laterality;
+
   const ExecutedSet({
     required this.setNumber,
     this.type = SetType.working,
@@ -499,6 +589,7 @@ class ExecutedSet {
     this.minReps,
     this.maxReps,
     this.bodyWeight = false,
+    this.laterality,
   }) : assert(
   loadKg >= 0 && (loadKg * 2) % 1 == 0,
   'A carga deve ser positiva e variar de 0,5 em 0,5.',
@@ -557,6 +648,7 @@ class ExecutedSet {
     bool? isDropSet,
     List<DropStage>? dropStages,
     bool? bodyWeight,
+    Laterality? laterality,
   }) {
     return ExecutedSet(
       setNumber: setNumber ?? this.setNumber,
@@ -569,6 +661,7 @@ class ExecutedSet {
       minReps: minReps,
       maxReps: maxReps,
       bodyWeight: bodyWeight ?? this.bodyWeight,
+      laterality: laterality ?? this.laterality,
     );
   }
 
@@ -583,6 +676,7 @@ class ExecutedSet {
     if (minReps != null) 'minReps': minReps,
     if (maxReps != null) 'maxReps': maxReps,
     if (bodyWeight) 'bodyWeight': true,
+    if (laterality != null) 'laterality': laterality!.name,
   };
 
   factory ExecutedSet.fromMap(Map<String, dynamic> map) {
@@ -604,6 +698,7 @@ class ExecutedSet {
       minReps: (map['minReps'] as num?)?.toInt(),
       maxReps: (map['maxReps'] as num?)?.toInt(),
       bodyWeight: map['bodyWeight'] as bool? ?? false,
+      laterality: Laterality.tryParse(map['laterality']),
     );
   }
 }
@@ -619,6 +714,10 @@ class ExecutedExercise {
   final bool completed;
   final String? notes;
 
+  /// Equipamento usado, guardado como era no dia. É null quando o exercício não
+  /// tem essa escolha ou em sessões antigas: vale o habitual do catálogo.
+  final EquipmentVariant? equipment;
+
   const ExecutedExercise({
     this.exerciseId,
     required this.name,
@@ -626,16 +725,21 @@ class ExecutedExercise {
     this.sets = const [],
     this.completed = true,
     this.notes,
+    this.equipment,
   });
 
   /// Exercício ainda não feito, com uma série vazia para cada série planejada.
-  /// Séries com drop set já começam com uma etapa extra.
+  /// Séries com drop set já começam com uma etapa extra. Quando o exercício
+  /// aceita mais de um modo ou equipamento, começa marcado com o habitual.
   factory ExecutedExercise.fromPlanned(WorkoutExercise planned) {
     return ExecutedExercise(
       exerciseId: planned.exercise.id,
       name: planned.name,
       muscle: planned.muscle,
       completed: false,
+      equipment: planned.exercise.allowsEquipmentChoice
+          ? planned.exercise.usualEquipment
+          : null,
       sets: [
         for (var i = 0; i < planned.plannedSets.length; i++)
           ExecutedSet(
@@ -650,6 +754,9 @@ class ExecutedExercise {
                 : const [],
             minReps: planned.plannedSets[i].minReps,
             maxReps: planned.plannedSets[i].maxReps,
+            laterality: planned.exercise.allowsLateralityChoice
+                ? planned.exercise.usualLaterality
+                : null,
           ),
       ],
     );
@@ -658,6 +765,15 @@ class ExecutedExercise {
   /// Todas as séries (e etapas de drop set) têm carga (ou BW) e repetições
   /// informadas. Só assim o exercício pode ser marcado como feito.
   bool get allSetsFilled => sets.isNotEmpty && sets.every((s) => s.isFilled);
+
+  /// Modo da última série de Trabalho (ou da última série, se não houver):
+  /// é o que representa o exercício no treino. Null se não foi informado.
+  Laterality? get mainLaterality {
+    if (sets.isEmpty) return null;
+    return sets
+        .lastWhere((s) => s.type == SetType.working, orElse: () => sets.last)
+        .laterality;
+  }
 
   /// Alguma série recebeu valores (mesmo sem o exercício estar feito).
   bool get wasStarted => completed || sets.any((s) => s.reps > 0);
@@ -669,6 +785,7 @@ class ExecutedExercise {
     List<ExecutedSet>? sets,
     bool? completed,
     String? notes,
+    EquipmentVariant? equipment,
   }) {
     return ExecutedExercise(
       exerciseId: exerciseId ?? this.exerciseId,
@@ -677,6 +794,7 @@ class ExecutedExercise {
       sets: sets ?? this.sets,
       completed: completed ?? this.completed,
       notes: notes ?? this.notes,
+      equipment: equipment ?? this.equipment,
     );
   }
 
@@ -687,6 +805,7 @@ class ExecutedExercise {
     'sets': sets.map((s) => s.toMap()).toList(),
     'completed': completed,
     if (notes != null) 'notes': notes,
+    if (equipment != null) 'equipment': equipment!.toMap(),
   };
 
   factory ExecutedExercise.fromMap(Map<String, dynamic> map) {
@@ -701,6 +820,7 @@ class ExecutedExercise {
           const [],
       completed: map['completed'] as bool? ?? true,
       notes: map['notes'] as String?,
+      equipment: EquipmentVariant.tryParse(map['equipment']),
     );
   }
 }

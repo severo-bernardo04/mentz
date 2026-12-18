@@ -14,6 +14,7 @@ const valid = (overrides = {}) => ({
   primaryMuscle: 'Peitoral maior',
   highActivationMuscles: ['Tríceps'],
   secondaryMuscles: [],
+  lateralities: ['bilateral'],
   ...overrides,
 });
 
@@ -25,6 +26,25 @@ test('a lista oficial é válida e tem 51 exercícios', () => {
 
   assert.doesNotThrow(() => validateCatalog(catalog));
   assert.strictEqual(catalog.length, 51);
+});
+
+test('recusa modo de execução ausente, desconhecido ou repetido', () => {
+  for (const lateralities of [undefined, [], ['lateral'], ['bilateral', 'bilateral']]) {
+    assert.throws(() => validateCatalog([valid({ lateralities })]), /lateralities/);
+  }
+  assert.doesNotThrow(() =>
+    validateCatalog([valid({ lateralities: ['unilateral', 'bilateral'] })]),
+  );
+});
+
+test('recusa lista de equipamentos incompleta ou repetida', () => {
+  const tBar = { id: 't-bar', name: 'Cavalinho' };
+  const machine = { id: 'machine', name: 'Serrote' };
+
+  for (const equipmentVariants of [[], [tBar], [tBar, tBar], [tBar, { id: 'machine' }]]) {
+    assert.throws(() => validateCatalog([valid({ equipmentVariants })]), /equipmentVariants/);
+  }
+  assert.doesNotThrow(() => validateCatalog([valid({ equipmentVariants: [tBar, machine] })]));
 });
 
 test('adiciona o que ainda não existe', () => {
