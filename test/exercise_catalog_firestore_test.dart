@@ -99,8 +99,8 @@ void main() {
       for (final item in list) Exercise.fromMap(item['id'] as String, item),
     ];
 
-    expect(exercises, hasLength(51));
-    expect(exercises.map((e) => e.id).toSet(), hasLength(51));
+    expect(exercises, hasLength(59));
+    expect(exercises.map((e) => e.id).toSet(), hasLength(59));
     expect(exercises.every((e) => e.name.isNotEmpty), isTrue);
     // Todo exercício explica como é executado (cartão da tela de detalhe)
     expect(
@@ -110,7 +110,7 @@ void main() {
 
     // Todo exercício informa o modo habitual; só alguns deixam escolher
     expect(exercises.where((e) => e.usualLaterality == null), isEmpty);
-    expect(exercises.where((e) => e.allowsLateralityChoice), hasLength(12));
+    expect(exercises.where((e) => e.allowsLateralityChoice), hasLength(13));
     expect(
       exercises.where((e) => e.allowsEquipmentChoice).map((e) => e.id),
       ['wide-grip-row'],

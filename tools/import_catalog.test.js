@@ -20,12 +20,12 @@ const valid = (overrides = {}) => ({
 
 const fieldsOf = ({ id, ...fields }) => fields;
 
-test('a lista oficial é válida e tem 51 exercícios', () => {
+test('a lista oficial é válida e tem 59 exercícios', () => {
   const file = path.join(__dirname, 'exercises.json');
   const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
 
   assert.doesNotThrow(() => validateCatalog(catalog));
-  assert.strictEqual(catalog.length, 51);
+  assert.strictEqual(catalog.length, 59);
 });
 
 test('recusa modo de execução ausente, desconhecido ou repetido', () => {
